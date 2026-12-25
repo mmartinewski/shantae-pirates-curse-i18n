@@ -1,0 +1,58 @@
+{
+ "unidades_em_escopo": 2886,
+ "traduzidas": 2886,
+ "faltando": 0,
+ "falhas": 0,
+ "com_erro_validacao": 0,
+ "com_avisos": 0,
+ "avisos": {},
+ "inconsistentes_mesmo_falante": 0,
+ "inconsistentes_exemplos": [],
+ "variantes_por_en": 6,
+ "variantes_exemplos": [
+  {
+   "en": "Ok.",
+   "variantes": [
+    "Ok.",
+    "Tudo bem."
+   ]
+  },
+  {
+   "en": "Yes",
+   "variantes": [
+    "Sim",
+    "Sim."
+   ]
+  },
+  {
+   "en": "No",
+   "variantes": [
+    "Nao",
+    "Nao."
+   ]
+  },
+  {
+   "en": "Huh?",
+   "variantes": [
+    "Hein?",
+    "O quê?"
+   ]
+  },
+  {
+   "en": "and...",
+   "variantes": [
+    "E...",
+    "e..."
+   ]
+  },
+  {
+   "en": "Looks fine to me.",
+   "variantes": [
+    "Para mim, está tudo certo.",
+    "Para mim, está ótimo."
+   ]
+  }
+ ],
+ "faltando_ids": [],
+ "falhas_detalhe": []
+}

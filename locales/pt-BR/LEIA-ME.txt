@@ -1,0 +1,87 @@
+Shantae and the Pirate's Curse — Tradução PT-BR (v1.03)
+=======================================================
+
+Conteúdo desta pasta
+--------------------
+- ShantaeCurse.pt-BR.data : arquivo do jogo já traduzido (434.523.788 bytes).
+- patch.json        : payload do patch (somente strings alteradas; nenhuma fonte é modificada).
+- aplicar_patch_pt-BR.exe : aplicador para Windows sem precisar de Python (patch.json embutido).
+- aplicar_patch.py       : aplicador standalone (Python 3.10+, só biblioteca padrão).
+- resumo_patch.json      : tamanhos, hashes e verificações técnicas do patch.
+
+Arquivo original suportado
+--------------------------
+Versão 1.03, com EXATAMENTE este SHA-256:
+5e214de3cf59df82ede424e9c1da6f708dfae862466b72e91105d2ae3eb13cc1
+Tamanho: 434.481.614 bytes.
+O aplicador confere o SHA-256 antes de modificar qualquer coisa. Se o arquivo
+não for exatamente essa versão, o patch é abortado.
+
+Como aplicar
+------------
+Opção A (mais simples): faça backup do seu ShantaeCurse.data original e copie
+ShantaeCurse.pt-BR.data por cima dele, mantendo o nome ShantaeCurse.data.
+
+Opção B (recomendada, gera o arquivo a partir do original):
+  python aplicar_patch.py ShantaeCurse.data --out ShantaeCurse.pt-BR.data
+Depois copie o arquivo gerado para o lugar do original, mantendo backup.
+
+Opção C (aplicar direto, criando backup automático .original.bak):
+  python aplicar_patch.py ShantaeCurse.data --in-place
+
+Opção D (Windows, sem Python — recomendada para jogadores):
+  1. Feche o jogo.
+  2. Coloque aplicar_patch_pt-BR.exe na mesma pasta do ShantaeCurse.data.
+  3. Dê dois cliques no .exe e informe/arraste o ShantaeCurse.data; ou arraste o
+     ShantaeCurse.data original para cima do .exe.
+     O executável aplica o patch DIRETO no ShantaeCurse.data e cria o backup
+     ShantaeCurse.data.original.bak. O patch.json já vai embutido.
+  Para gerar um arquivo separado sem modificar o original:
+    aplicar_patch_pt-BR.exe ShantaeCurse.data --out ShantaeCurse.pt-BR.data
+  (use --no-pause para não aguardar Enter ao final).
+
+O aplicador também aceita o patch ao lado do script por padrão. Para desfazer,
+restaure o backup .original.bak ou o seu backup manual.
+
+SHA-256 do arquivo já traduzido (ShantaeCurse.pt-BR.data):
+db7521677270038247d9efe58b4707f1fc04850fd7eb442c0db6784201b28d54
+
+O que foi alterado
+------------------
+- 2.742 strings traduzidas em 8 arquivos de texto dentro do Boot.vol:
+  Conversations.text (2.327), Desktop.text (12), ShantaeCurse.text (78),
+  BossInfo.text (35), InventoryDescriptions.text (178), pc.text (6),
+  SaveInfo.text (64) e ShopText.text (42).
+- Nenhuma fonte foi alterada: as 24 fontes originais do jogo foram mantidas
+  intactas. Apenas Boot.vol foi alterado; os outros 572 volumes do .data estão
+  intactos.
+- Créditos e o título original do jogo foram mantidos; nenhuma arte ou áudio
+  foi modificado. As vozes originais em inglês continuam tocando.
+- O arquivo final foi gerado pelo próprio aplicar_patch.py e conferido de forma
+  independente: todas as strings finais batem, arquivos não modificados do
+  Boot.vol permanecem idênticos e aplicar o patch no original produz exatamente
+  o ShantaeCurse.pt-BR.data (mesmo SHA-256).
+
+Validação e limitações
+----------------------
+- QA automático: 2.886/2.886 textos em escopo (2.742 alterados + 144 mantidos
+  iguais/símbolos), zero erros de validação, zero avisos e zero divergências
+  para o mesmo falante.
+- Known issue de acentuação: como as fontes originais não têm ã/õ/Ã/Õ (e as
+  fontes dos botões coloridos não têm J/Ç), esta versão usa os textos sem til
+  (nao, acoes, coracao, Barao etc.), sem cedilha nos menus (OPCOES) e com
+  EXIT GAME traduzido como SAIR. Diálogos, loja, inventário e bosses mantêm
+  cedilha normalmente. Uma versão futura poderá reintroduzir a acentuação com
+  fontes próprias.
+- Recomenda-se testar no jogo menu principal, seleção de save, opções, loja e
+  diálogos antes de redistribuir.
+- Se encontrar algum texto estranho, anote o ID (ex.: Conversations:1676) em
+  out/revisao_completa.html ou data/traducao_final.jsonl para correção.
+
+Guia de revisão e fontes
+------------------------
+- Revisão lado a lado: out/revisao_completa.html
+- Texto final estruturado: data/traducao_final.jsonl
+- Glossário canônico: config/glossario.json
+- Ajustes manuais: config/overrides.json
+- Pipeline e comandos: README.md

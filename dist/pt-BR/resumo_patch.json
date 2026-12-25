@@ -1,0 +1,53 @@
+{
+ "locale": "pt-BR",
+ "arquivo_dados": "ShantaeCurse.pt-BR.data",
+ "arquivo_patch": "patch.json",
+ "original": {
+  "path": "C:\\ai_lab\\workspaces\\shantae_curse\\original files\\ShantaeCurse.data",
+  "tamanho": 434481614,
+  "sha256": "5e214de3cf59df82ede424e9c1da6f708dfae862466b72e91105d2ae3eb13cc1"
+ },
+ "strings_alteradas": 2742,
+ "strings_iguais_ao_original": 144,
+ "arquivos": {
+  "Conversations.text": 2327,
+  "Desktop.text": 12,
+  "ShantaeCurse.text": 78,
+  "BossInfo.text": 35,
+  "InventoryDescriptions.text": 178,
+  "pc.text": 6,
+  "SaveInfo.text": 64,
+  "ShopText.text": 42
+ },
+ "arquivos_binarios": {
+  "quantidade": 0,
+  "nomes": [],
+  "bytes_descompactados": 0
+ },
+ "shantae_data": {
+  "tamanho": 434523788,
+  "sha256": "db7521677270038247d9efe58b4707f1fc04850fd7eb442c0db6784201b28d54",
+  "delta_bytes": 42174
+ },
+ "boot_vol": {
+  "tamanho_original": 5716896,
+  "tamanho_novo": 5829952,
+  "delta_bytes": 113056
+ },
+ "boot_comprimido": {
+  "original": 2138884,
+  "novo": 2181058,
+  "delta_bytes": 42174
+ },
+ "volumes_alterados": [
+  "Boot.vol"
+ ],
+ "patch_json_bytes": 242301,
+ "verificacoes": {
+  "aplicador_standalone_usado_como_fonte": true,
+  "strings_finais_conferidas": true,
+  "fontes_finais_conferidas": true,
+  "arquivos_nao_modificados_do_boot_vol_intactos": true,
+  "somente_boot_vol_alterado": true
+ }
+}

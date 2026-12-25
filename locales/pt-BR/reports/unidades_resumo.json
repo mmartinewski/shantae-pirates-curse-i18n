@@ -1,0 +1,87 @@
+{
+ "original": {
+  "path": "C:\\ai_lab\\workspaces\\shantae_curse\\original files\\ShantaeCurse.data",
+  "tamanho": 434481614,
+  "sha256": "5e214de3cf59df82ede424e9c1da6f708dfae862466b72e91105d2ae3eb13cc1"
+ },
+ "unidades": 2922,
+ "unidades_em_escopo": 2886,
+ "fora_escopo": 36,
+ "por_arquivo": {
+  "Conversations.text": 2461,
+  "Desktop.text": 13,
+  "ShantaeCurse.text": 115,
+  "BossInfo.text": 38,
+  "InventoryDescriptions.text": 179,
+  "pc.text": 6,
+  "SaveInfo.text": 67,
+  "ShopText.text": 43
+ },
+ "conversas": 2461,
+ "com_falante": 2033,
+ "sem_falante": 428,
+ "por_genero": {
+  "?": 575,
+  "f": 1180,
+  "m": 706
+ },
+ "linhas_com_tag": 442,
+ "linhas_com_prefixo_voz": 115,
+ "falantes": {
+  "Shantae": 615,
+  "Risky Boots": 292,
+  "Rottytops": 121,
+  "Sky": 87,
+  "Bolo": 87,
+  "Ammo Baron": 86,
+  "Squid Baron": 76,
+  "Pirate Master": 72,
+  "Mimic": 72,
+  "Mayor Scuttlebutt": 63,
+  "Bran-Son": 56,
+  "Abner": 48,
+  "ShadowDad": 43,
+  "Chief": 42,
+  "Hexer": 33,
+  "Barracuda Joe": 30,
+  "Poe": 30,
+  "Weaponlord": 29,
+  "Vinegar": 25,
+  "Twitch": 25,
+  "Pa": 22,
+  "Palace Guard": 19,
+  "Salesman": 19,
+  "Librarian": 17,
+  "Ma": 12,
+  "Tinkerbat": 6,
+  "Squidsmith": 3,
+  "Wrench": 2,
+  "Cacklebat": 1
+ },
+ "piloto": {
+  "total": 146,
+  "por_categoria": {
+   "curado_tag": 23,
+   "curado_curado": 16,
+   "curado_ui_item": 20,
+   "ui_extra": 40,
+   "tag_extra": 10,
+   "fem_primeira_pessoa": 12,
+   "masc_primeira_pessoa": 6,
+   "sem_falante_primeira_pessoa": 6,
+   "voz_extra": 5,
+   "dialogo_geral": 8
+  },
+  "por_arquivo": {
+   "Conversations.text": 86,
+   "ShopText.text": 6,
+   "InventoryDescriptions.text": 17,
+   "pc.text": 3,
+   "SaveInfo.text": 10,
+   "ShantaeCurse.text": 8,
+   "Desktop.text": 5,
+   "BossInfo.text": 11
+  },
+  "faltando_curados": []
+ }
+}

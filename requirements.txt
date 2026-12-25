@@ -1,0 +1,3 @@
+# O pipeline usa apenas a biblioteca padrao do Python 3.10+.
+# Ollama e necessario apenas para traduzir com modelo local.
+# Veja docs/OLLAMA.md e scripts/setup_ollama.ps1 (Windows).

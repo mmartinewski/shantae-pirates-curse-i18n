@@ -1,0 +1,22 @@
+{
+ "modelo": "translategemma:12b",
+ "glossario_versao": 5,
+ "total": 2886,
+ "ok": 2886,
+ "falhas": 0,
+ "origem": {
+  "modelo": 1992,
+  "override": 823,
+  "simbolo": 71
+ },
+ "tentativas": {
+  "1": 1991,
+  "0": 894,
+  "2": 1
+ },
+ "tempo_total_s": 0.0,
+ "tempo_medio_ok_s": 0.19,
+ "avisos": {},
+ "falhas_detalhe": [],
+ "avisos_detalhe": []
+}

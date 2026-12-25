@@ -1,0 +1,3 @@
+# Dependencia apenas para gerar o executavel Windows (scripts/build_patch_exe.ps1).
+# O pipeline e o executavel final nao precisam de pacotes pip.
+pyinstaller>=6

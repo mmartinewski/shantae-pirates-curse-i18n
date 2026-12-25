@@ -1,0 +1,26 @@
+# Dados proprietarios do jogo (nunca versionar)
+*.data
+*.data.*
+*.bak
+/original files/
+/original_files/
+/orig/
+/traducao/
+/local_assets/
+
+# Relatorios/auditorias locais (os resumos do locale ficam em locales/*/reports/)
+/reports/
+/backups/
+
+# Python / ambiente
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Saidas grandes/geradas
+dist/*/ShantaeCurse.*.data
+
+/AGENTS.md
+/AGENTS.md.bak

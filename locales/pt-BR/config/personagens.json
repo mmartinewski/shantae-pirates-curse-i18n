@@ -1,0 +1,156 @@
+{
+  "versao": 1,
+  "nota": "Ficha canonica de falantes. 'genero' orienta concordancia em primeira pessoa; use '' quando o genero nao for seguro. Nomes de exibicao sao internos; o texto traduzido segue config/glossario.json.",
+  "personagens": {
+    "Shantae": {
+      "genero": "f",
+      "aliases": ["Shantae"],
+      "voz": "leve, espirituosa e informal; age por impulso e zomba sem grosseria"
+    },
+    "Risky Boots": {
+      "genero": "f",
+      "aliases": ["Risky Boots", "Risky"],
+      "voz": "direta, mandona, ironica e ameacadora; nao usa girias"
+    },
+    "Rottytops": {
+      "genero": "f",
+      "aliases": ["Rottytops", "Rotty"],
+      "voz": "descontraida, brincalhona e um pouco desligada"
+    },
+    "Sky": {
+      "genero": "f",
+      "aliases": ["Sky"],
+      "voz": "pratica, objetiva e leal; impaciente com bobagem"
+    },
+    "Bolo": {
+      "genero": "m",
+      "aliases": ["Bolo"],
+      "voz": "simples, sincero e entusiasmado; as vezes um pouco ingenuo"
+    },
+    "Mimic": {
+      "genero": "m",
+      "aliases": ["Mimic", "Uncle Mimic", "Tio Mimic"],
+      "voz": "caloroso, professoral e protetor; chama Shantae de querida"
+    },
+    "Ammo Baron": {
+      "genero": "m",
+      "aliases": ["Ammo Baron", "Barao Municao"],
+      "voz": "militarista, fanfarrao e convencido; fala como comandante"
+    },
+    "Squid Baron": {
+      "genero": "m",
+      "aliases": ["Squid Baron", "Barao Polvo"],
+      "voz": "teatral, prolixo, dramatico e carente"
+    },
+    "Techno Baron": {
+      "genero": "m",
+      "aliases": ["Techno Baron", "Tecno Barao"],
+      "voz": "arrogante, calculista e tecnicista"
+    },
+    "Pirate Master": {
+      "genero": "m",
+      "aliases": ["Pirate Master", "The Pirate Master", "Mestre Pirata"],
+      "voz": "solene, arcaico, ameacador e cheio de desprezo"
+    },
+    "Mayor Scuttlebutt": {
+      "genero": "m",
+      "aliases": ["Mayor Scuttlebutt", "Mayor", "Prefeito Scuttlebutt"],
+      "voz": "pomposo, burocratico e facilmente alarmado"
+    },
+    "Barracuda Joe": {
+      "genero": "m",
+      "aliases": ["Barracuda Joe", "Barracuda"],
+      "voz": "seco, rabugento e de poucas palavras"
+    },
+    "Bran-Son": {
+      "genero": "m",
+      "aliases": ["Bran-Son", "Brandon"],
+      "voz": "heroico, grandiloquente e ingenuo; acredita na propria lenda"
+    },
+    "Abner": {
+      "genero": "m",
+      "aliases": ["Abner"],
+      "voz": "brincalhao, ironico e protetor dos irmaos"
+    },
+    "Poe": {
+      "genero": "m",
+      "aliases": ["Poe"],
+      "voz": "calmo, educado e um pouco melancolico"
+    },
+    "Wrench": {
+      "genero": "m",
+      "aliases": ["Wrench"],
+      "voz": "passaro da Sky; quando aparece como falante, emite apenas sons de passaro"
+    },
+    "Squidsmith": {
+      "genero": "f",
+      "aliases": ["Squidsmith"],
+      "voz": "animada, calorosa e espalhafatosa"
+    },
+    "Twitch": {
+      "genero": "f",
+      "aliases": ["Twitch"],
+      "voz": "jovem, implicante e debochada"
+    },
+    "Vinegar": {
+      "genero": "f",
+      "aliases": ["Vinegar"],
+      "voz": "jovem, implicante e debochada"
+    },
+    "Ma": {
+      "genero": "f",
+      "aliases": ["Ma"],
+      "voz": "materna e espalhafatosa"
+    },
+    "Pa": {
+      "genero": "m",
+      "aliases": ["Pa"],
+      "voz": "simples, caloroso e um pouco confuso"
+    },
+    "ShadowDad": {
+      "genero": "m",
+      "aliases": ["ShadowDad"],
+      "voz": "misterioso e teatral"
+    },
+    "Salesman": {
+      "genero": "m",
+      "aliases": ["Salesman"],
+      "voz": "vendedor insistente e simpatico"
+    },
+    "Chief": {
+      "genero": "",
+      "aliases": ["Chief"],
+      "voz": "figura de autoridade local; genero nao confirmado"
+    },
+    "Hexer": {
+      "genero": "",
+      "aliases": ["Hexer", "Feiticeiro"],
+      "voz": "criatura guardia; fala de forma solene e estranha; genero nao confirmado"
+    },
+    "Weaponlord": {
+      "genero": "",
+      "aliases": ["Weaponlord"],
+      "voz": "guerreiro antigo; genero nao confirmado"
+    },
+    "Palace Guard": {
+      "genero": "",
+      "aliases": ["Palace Guard"],
+      "voz": "guarda formal do palacio; genero nao confirmado"
+    },
+    "Librarian": {
+      "genero": "",
+      "aliases": ["Librarian"],
+      "voz": "bibliotecario(a) paciente; genero nao confirmado"
+    },
+    "Tinkerbat": {
+      "genero": "",
+      "aliases": ["Tinkerbat", "Tinkerbats"],
+      "voz": "criatura; tratar de forma neutra ou pelo nome"
+    },
+    "Cacklebat": {
+      "genero": "",
+      "aliases": ["Cacklebat", "Cacklebats"],
+      "voz": "criatura; tratar de forma neutra ou pelo nome"
+    }
+  }
+}
