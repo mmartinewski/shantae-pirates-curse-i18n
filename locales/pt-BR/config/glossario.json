@@ -1,6 +1,6 @@
 {
-  "versao": 5,
-  "atualizado": "2026-12-22",
+  "versao": 6,
+  "atualizado": "2026-12-25",
   "nota": "Fonte canonica de nomes, lugares e termos. 'manter' preserva a forma original; 'traduzir' aplica a forma canonica (com adaptacao de MAIUSCULAS quando o original estiver em caixa alta); 'proibidos' sao variantes rejeitadas usadas na validacao.",
   "manter": [
     "Shantae",
@@ -20,7 +20,6 @@
     "Squidsmith",
     "Wrench",
     "Giga Lummox",
-    "Dagron",
     "Cacklebat",
     "Cacklebats",
     "Tinkerbat",
@@ -47,6 +46,7 @@
   "traduzir": [
     {"en": "Pirate Master's Palace", "pt": "Palácio do Mestre Pirata"},
     {"en": "Pirate Master", "pt": "Mestre Pirata"},
+    {"en": "Dagron", "pt": "Dagrão"},
     {"en": "Ammo Baron", "pt": "Barão Munição"},
     {"en": "Squid Baron", "pt": "Barão Polvo"},
     {"en": "Techno Baron", "pt": "Tecno Barão"},
@@ -175,6 +175,7 @@
     {"regex": "\\b(?:MANLY\\s+)?MUSK(?:\\s+MASCULINO)?\\b", "motivo": "Forma canonica: Cheiro de Macho"},
     {"regex": "\\bCoringa\\b|\\bJoker\\b", "motivo": "Forma canonica: Palhaço"},
     {"regex": "\\bCause\\s+um\\s+fedor\\b", "motivo": "Forma canonica: Liberar o aroma!"},
-    {"regex": "\\bEsbo[çc]o\\s+da\\s+M[uú]mia\\b", "motivo": "Forma canonica: Rascunho da Múmia"}
+    {"regex": "\\bEsbo[çc]o\\s+da\\s+M[uú]mia\\b", "motivo": "Forma canonica: Rascunho da Múmia"},
+    {"regex": "\\bDagron\\b", "motivo": "Forma canonica: Dagrão"}
   ]
 }

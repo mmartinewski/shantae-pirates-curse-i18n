@@ -9,10 +9,10 @@ Pipeline reproduzível para traduzir *Shantae and the Pirate's Curse* (PC, v1.03
 ## Estado atual (milestone PT-BR)
 
 - Original suportado: v1.03, 434.481.614 bytes, SHA-256 `5e214de3cf59df82ede424e9c1da6f708dfae862466b72e91105d2ae3eb13cc1`.
-- Tradução PT-BR: **2.886/2.886** textos em escopo, zero erros de validação, zero avisos; 2.742 strings alteradas em 8 arquivos `.text`.
+- Tradução PT-BR: **2.886/2.886** textos em escopo, zero erros de validação, zero avisos; 2.743 strings alteradas em 8 arquivos `.text`.
 - Fontes: **24 arquivos `.font`** gerados por `tools/gerar_fontes_ptbr.py` a partir do `.data` original v1.03, com glifos próprios para `Ã/ã/Õ/õ` (17 fontes de diálogo/UI), `ã` em `BossName.font` e `J/Ç/Õ` nas 6 `UiColorButton*`, preservando todos os glifos originais e usando o formato RLE comprimido nativo das `.font`.
 - Patch pré-gerado: `dist/pt-BR/patch.json` + `dist/pt-BR/aplicar_patch.py` + `dist/pt-BR/LEIA-ME.txt`.
-- Arquivo traduzido de teste (gerado localmente, **não versionado**): `dist/pt-BR/ShantaeCurse.pt-BR.data`, 434.577.037 bytes, SHA-256 `b76f05f4f8b42051c84608fecbbc4472d2369b75d8df79933fd813f3556bb6f2`.
+- Arquivo traduzido de teste (gerado localmente, **não versionado**): `dist/pt-BR/ShantaeCurse.pt-BR.data`, 434.577.048 bytes, SHA-256 `ac955bb1e2d2664c73ab4ea6d0c1388b4c2bbccb7e118218ad9cc3d0693622b7`.
 - QA: `locales/pt-BR/reports/qa_final.json`; revisão lado a lado: `locales/pt-BR/out/revisao_completa.html`.
 
 ### Known issues (aceitos neste WIP)

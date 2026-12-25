@@ -1,17 +1,17 @@
 {
  "modelo": "translategemma:12b",
- "glossario_versao": 5,
+ "glossario_versao": 6,
  "total": 2886,
  "ok": 2886,
  "falhas": 0,
  "origem": {
-  "modelo": 2610,
-  "override": 205,
+  "modelo": 2608,
+  "override": 207,
   "simbolo": 71
  },
  "tentativas": {
-  "1": 2609,
-  "0": 276,
+  "1": 2607,
+  "0": 278,
   "2": 1
  },
  "tempo_total_s": 0.0,

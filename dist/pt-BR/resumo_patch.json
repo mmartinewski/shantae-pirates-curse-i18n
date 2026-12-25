@@ -7,13 +7,13 @@
   "tamanho": 434481614,
   "sha256": "5e214de3cf59df82ede424e9c1da6f708dfae862466b72e91105d2ae3eb13cc1"
  },
- "strings_alteradas": 2742,
- "strings_iguais_ao_original": 144,
+ "strings_alteradas": 2743,
+ "strings_iguais_ao_original": 143,
  "arquivos": {
   "Conversations.text": 2327,
   "Desktop.text": 12,
   "ShantaeCurse.text": 78,
-  "BossInfo.text": 35,
+  "BossInfo.text": 36,
   "InventoryDescriptions.text": 178,
   "pc.text": 6,
   "SaveInfo.text": 64,
@@ -50,9 +50,9 @@
   "bytes_descompactados": 1720748
  },
  "shantae_data": {
-  "tamanho": 434577037,
-  "sha256": "b76f05f4f8b42051c84608fecbbc4472d2369b75d8df79933fd813f3556bb6f2",
-  "delta_bytes": 95423
+  "tamanho": 434577048,
+  "sha256": "ac955bb1e2d2664c73ab4ea6d0c1388b4c2bbccb7e118218ad9cc3d0693622b7",
+  "delta_bytes": 95434
  },
  "boot_vol": {
   "tamanho_original": 5716896,
@@ -61,13 +61,13 @@
  },
  "boot_comprimido": {
   "original": 2138884,
-  "novo": 2234307,
-  "delta_bytes": 95423
+  "novo": 2234318,
+  "delta_bytes": 95434
  },
  "volumes_alterados": [
   "Boot.vol"
  ],
- "patch_json_bytes": 1998182,
+ "patch_json_bytes": 1998235,
  "verificacoes": {
   "aplicador_standalone_usado_como_fonte": true,
   "strings_finais_conferidas": true,

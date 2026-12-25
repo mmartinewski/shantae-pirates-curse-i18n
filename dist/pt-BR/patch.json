@@ -1846,7 +1846,7 @@
 },
 "496": {
 "chave": "226be930",
-"pt": "Eu vou preparar [FFFF00]DAGRON[/FFFF00] para oferecer alguma diversão ao público."
+"pt": "Eu vou preparar [FFFF00]DAGRÃO[/FFFF00] para oferecer alguma diversão ao público."
 },
 "497": {
 "chave": "ba66e230",
@@ -9777,6 +9777,10 @@
 "41": {
 "chave": "9388d485",
 "pt": "Labirinto da Saliva"
+},
+"42": {
+"chave": "ee1b0c75",
+"pt": "Dagrão"
 },
 "44": {
 "chave": "cec16b2d",

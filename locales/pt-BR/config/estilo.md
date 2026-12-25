@@ -25,7 +25,8 @@
 
 ## Nomes e termos
 - A fonte canônica é `config/glossario.json`.
-- `Shantae`, `Risky Boots`, `Rottytops`, `Bolo`, `Sky`, `Mimic`, `Squidsmith`, `Wrench`, `Giga Lummox`, `Dagron`, `Tinkerbat`, `Cacklebat`, `Sultana`, `Sequin Land`, `Scuttle Town`, `Ammo Town`, `Bran-Son`, `Brandon` etc. permanecem como estão.
+- `Shantae`, `Risky Boots`, `Rottytops`, `Bolo`, `Sky`, `Mimic`, `Squidsmith`, `Wrench`, `Giga Lummox`, `Tinkerbat`, `Cacklebat`, `Sultana`, `Sequin Land`, `Scuttle Town`, `Ammo Town`, `Bran-Son`, `Brandon` etc. permanecem como estão.
+- `Dagron` é localizado como `Dagrão` (adaptação da piada do nome mal escrito).
 - Títulos e nomes descritivos são localizados: `Mestre Pirata`, `Barão Munição`, `Barão Polvo`, `Tecno Barão`, `Feiticeiro`, `Prefeito Scuttlebutt`.
 - No jogo, as gênias são femininas: `Guardian Genie(s)` → **Gênia Guardiã / Gênias Guardiãs**; `Genie(s)` → **gênia(s)**; `Half-Genie(s)` → **meia-gênia(s)**; `Full Genie` → **gênia completa**; `Genie Magic` → **magia de gênia**. Nunca usar `Gênio Guardião` ou `meio-gênio`.
 - Nunca usar: `Zé Arma`, `Barão Lula`, `Barão Tecnologia`, `Barão Tecno`, `Risky Botas`, `Chave Inglesa`, `Ferreira Polvo`, `Esconderijo do Mal`.

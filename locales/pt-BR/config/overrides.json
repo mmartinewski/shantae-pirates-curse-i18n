@@ -205,6 +205,8 @@
     "ShopText:0002:99cac288": "Leite de Monstro (x3)",
     "ShopText:0003:49f48204": "Super Leite de Monstro",
     "ShopText:0012:18d0e9cd": "Leite de Monstro",
-    "ShopText:0013:c23a1cb9": "Super Leite de Monstro (x3)"
+    "ShopText:0013:c23a1cb9": "Super Leite de Monstro (x3)",
+    "Conversations:0496:226be930": "Eu vou preparar [FFFF00]DAGRÃO[/FFFF00] para oferecer alguma diversão ao público.",
+    "BossInfo:0042:ee1b0c75": "Dagrão"
   }
 }
