@@ -20,29 +20,54 @@
   "ShopText.text": 42
  },
  "arquivos_binarios": {
-  "quantidade": 0,
-  "nomes": [],
-  "bytes_descompactados": 0
+  "quantidade": 24,
+  "nomes": [
+   "BossName.font",
+   "Conversation.font",
+   "Credits0.font",
+   "Credits1.font",
+   "FileSelectBanner.font",
+   "FileSelectBanner2.font",
+   "FileSelectButton.font",
+   "HudBanner.font",
+   "IntroSequence.font",
+   "IslandSelectBanner.font",
+   "PirateMode.font",
+   "UiColorButton.font",
+   "UiColorButton2.font",
+   "UiColorButton3.font",
+   "UiColorButton4.font",
+   "UiColorButton5.font",
+   "UiColorButton6.font",
+   "UiNormal.font",
+   "UiNormal2.font",
+   "UiNormalSmaller.font",
+   "UiNormalSmaller2.font",
+   "UiNormalSmaller3.font",
+   "UiNormal_Half.font",
+   "UiSmall.font"
+  ],
+  "bytes_descompactados": 1720748
  },
  "shantae_data": {
-  "tamanho": 434523788,
-  "sha256": "db7521677270038247d9efe58b4707f1fc04850fd7eb442c0db6784201b28d54",
-  "delta_bytes": 42174
+  "tamanho": 434577037,
+  "sha256": "b76f05f4f8b42051c84608fecbbc4472d2369b75d8df79933fd813f3556bb6f2",
+  "delta_bytes": 95423
  },
  "boot_vol": {
   "tamanho_original": 5716896,
-  "tamanho_novo": 5829952,
-  "delta_bytes": 113056
+  "tamanho_novo": 5893504,
+  "delta_bytes": 176608
  },
  "boot_comprimido": {
   "original": 2138884,
-  "novo": 2181058,
-  "delta_bytes": 42174
+  "novo": 2234307,
+  "delta_bytes": 95423
  },
  "volumes_alterados": [
   "Boot.vol"
  ],
- "patch_json_bytes": 242301,
+ "patch_json_bytes": 1998182,
  "verificacoes": {
   "aplicador_standalone_usado_como_fonte": true,
   "strings_finais_conferidas": true,

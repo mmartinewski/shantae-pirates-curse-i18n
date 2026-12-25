@@ -3,8 +3,8 @@ Shantae and the Pirate's Curse — Tradução PT-BR (v1.03)
 
 Conteúdo desta pasta
 --------------------
-- ShantaeCurse.pt-BR.data : arquivo do jogo já traduzido (434.523.788 bytes).
-- patch.json        : payload do patch (somente strings alteradas; nenhuma fonte é modificada).
+- ShantaeCurse.pt-BR.data : arquivo do jogo já traduzido (434.577.037 bytes).
+- patch.json        : payload do patch (strings alteradas + fontes .font com os glifos que faltavam).
 - aplicar_patch_pt-BR.exe : aplicador para Windows sem precisar de Python (patch.json embutido).
 - aplicar_patch.py       : aplicador standalone (Python 3.10+, só biblioteca padrão).
 - resumo_patch.json      : tamanhos, hashes e verificações técnicas do patch.
@@ -44,7 +44,7 @@ O aplicador também aceita o patch ao lado do script por padrão. Para desfazer,
 restaure o backup .original.bak ou o seu backup manual.
 
 SHA-256 do arquivo já traduzido (ShantaeCurse.pt-BR.data):
-db7521677270038247d9efe58b4707f1fc04850fd7eb442c0db6784201b28d54
+b76f05f4f8b42051c84608fecbbc4472d2369b75d8df79933fd813f3556bb6f2
 
 O que foi alterado
 ------------------
@@ -52,29 +52,26 @@ O que foi alterado
   Conversations.text (2.327), Desktop.text (12), ShantaeCurse.text (78),
   BossInfo.text (35), InventoryDescriptions.text (178), pc.text (6),
   SaveInfo.text (64) e ShopText.text (42).
-- Nenhuma fonte foi alterada: as 24 fontes originais do jogo foram mantidas
-  intactas. Apenas Boot.vol foi alterado; os outros 572 volumes do .data estão
-  intactos.
+- 24 arquivos .font foram gerados pelo nosso próprio gerador a partir do arquivo
+  original, recebendo os glifos Ã/ã/Õ/õ (e J/Ç/Õ nos botões coloridos) no
+  formato RLE comprimido nativo das fontes, e mantendo intactos todos os glifos
+  originais de cada fonte.
+- Apenas Boot.vol foi alterado; os outros 572 volumes do .data estão intactos.
 - Créditos e o título original do jogo foram mantidos; nenhuma arte ou áudio
   foi modificado. As vozes originais em inglês continuam tocando.
 - O arquivo final foi gerado pelo próprio aplicar_patch.py e conferido de forma
-  independente: todas as strings finais batem, arquivos não modificados do
-  Boot.vol permanecem idênticos e aplicar o patch no original produz exatamente
-  o ShantaeCurse.pt-BR.data (mesmo SHA-256).
+  independente: todas as strings finais e todas as fontes modificadas batem,
+  arquivos não modificados do Boot.vol permanecem idênticos e aplicar o patch
+  no original produz exatamente o ShantaeCurse.pt-BR.data (mesmo SHA-256).
 
 Validação e limitações
 ----------------------
 - QA automático: 2.886/2.886 textos em escopo (2.742 alterados + 144 mantidos
   iguais/símbolos), zero erros de validação, zero avisos e zero divergências
   para o mesmo falante.
-- Known issue de acentuação: como as fontes originais não têm ã/õ/Ã/Õ (e as
-  fontes dos botões coloridos não têm J/Ç), esta versão usa os textos sem til
-  (nao, acoes, coracao, Barao etc.), sem cedilha nos menus (OPCOES) e com
-  EXIT GAME traduzido como SAIR. Diálogos, loja, inventário e bosses mantêm
-  cedilha normalmente. Uma versão futura poderá reintroduzir a acentuação com
-  fontes próprias.
-- Recomenda-se testar no jogo menu principal, seleção de save, opções, loja e
-  diálogos antes de redistribuir.
+- Testado no jogo (menu principal, seleção de save, botões OPÇÕES/SAIR DO JOGO
+  e gameplay) sem crash. Recomenda-se conferir também textos com [FFFF00],
+  acentos em diálogos, quebra de linha, loja, saves, bosses e diálogos longos.
 - Se encontrar algum texto estranho, anote o ID (ex.: Conversations:1676) em
   out/revisao_completa.html ou data/traducao_final.jsonl para correção.
 

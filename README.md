@@ -2,24 +2,24 @@
 
 **Status: WIP / milestone PT-BR concluído (2.886/2.886 textos em escopo).**
 
-Pipeline reproduzível para traduzir *Shantae and the Pirate's Curse* (PC, v1.03) usando um modelo local no Ollama, revisar/editar as traduções por CSV e gerar/aplicar um patch que altera apenas os textos dentro de `Boot.vol`, mantendo as fontes originais do jogo intactas.
+Pipeline reproduzível para traduzir *Shantae and the Pirate's Curse* (PC, v1.03) usando um modelo local no Ollama, revisar/editar as traduções por CSV e gerar/aplicar um patch que altera textos e fontes dentro de `Boot.vol`.
 
-> **Nenhum arquivo `.data` do jogo é distribuído neste repositório.** O repositório não contém o jogo original, backups nem o `.data` traduzido (434 MB). Para usar o patch você precisa de uma cópia legal do `ShantaeCurse.data` original v1.03. O `patch.json` e os demais arquivos de `locales/pt-BR/` e `dist/pt-BR/` são mantidos aqui para a comunidade usar com uma cópia legal do jogo; eles não incluem o `.data` completo.
+> **Nenhum arquivo `.data` do jogo é distribuído neste repositório.** O repositório não contém o jogo original, backups nem o `.data` traduzido (434 MB). Para usar o patch você precisa de uma cópia legal do `ShantaeCurse.data` original v1.03. As 24 fontes `.font` geradas pelo gerador próprio, o `patch.json` e os demais arquivos de `locales/pt-BR/` e `dist/pt-BR/` são mantidos aqui para a comunidade usar com uma cópia legal do jogo; eles não incluem o `.data` completo.
 
 ## Estado atual (milestone PT-BR)
 
 - Original suportado: v1.03, 434.481.614 bytes, SHA-256 `5e214de3cf59df82ede424e9c1da6f708dfae862466b72e91105d2ae3eb13cc1`.
 - Tradução PT-BR: **2.886/2.886** textos em escopo, zero erros de validação, zero avisos; 2.742 strings alteradas em 8 arquivos `.text`.
-- Fontes: **nenhuma fonte é alterada** nesta versão; o patch usa as 24 fontes originais do jogo intactas.
+- Fontes: **24 arquivos `.font`** gerados por `tools/gerar_fontes_ptbr.py` a partir do `.data` original v1.03, com glifos próprios para `Ã/ã/Õ/õ` (17 fontes de diálogo/UI), `ã` em `BossName.font` e `J/Ç/Õ` nas 6 `UiColorButton*`, preservando todos os glifos originais e usando o formato RLE comprimido nativo das `.font`.
 - Patch pré-gerado: `dist/pt-BR/patch.json` + `dist/pt-BR/aplicar_patch.py` + `dist/pt-BR/LEIA-ME.txt`.
-- Arquivo traduzido de teste (gerado localmente, **não versionado**): `dist/pt-BR/ShantaeCurse.pt-BR.data`, 434.523.788 bytes, SHA-256 `db7521677270038247d9efe58b4707f1fc04850fd7eb442c0db6784201b28d54`.
+- Arquivo traduzido de teste (gerado localmente, **não versionado**): `dist/pt-BR/ShantaeCurse.pt-BR.data`, 434.577.037 bytes, SHA-256 `b76f05f4f8b42051c84608fecbbc4472d2369b75d8df79933fd813f3556bb6f2`.
 - QA: `locales/pt-BR/reports/qa_final.json`; revisão lado a lado: `locales/pt-BR/out/revisao_completa.html`.
 
 ### Known issues (aceitos neste WIP)
 
-1. **Acentuação simplificada**: como as fontes originais não têm `ã/õ/Ã/Õ` (e as fontes dos botões coloridos não têm `J`, `Ç`, `V` nem `X`), esta versão usa os textos sem til (`nao`, `acoes`, `coracao`, `Barao` etc.), sem cedilha nos menus (`OPCOES`) e com `EXIT GAME` traduzido como `SAIR`. Diálogos, loja, inventário e bosses mantêm `ç/Ç` normalmente. Uma versão futura poderá reintroduzir a acentuação com fontes próprias.
+1. **Validação em jogo**: o patch foi testado no menu de seleção de save (`OPÇÕES`/`SAIR DO JOGO` com `Ç`, `Õ` e `J`), no menu principal e em gameplay, sem crash. Recomenda-se conferir também textos com `[FFFF00]`, diálogos longos, loja, saves e bosses antes de redistribuir.
 2. **Nome do jogo**: a string `Desktop.text[0]` (`Shantae and the Pirate's Curse`) foi mantida em inglês. Traduzi-la fez o jogo fechar ao abrir o menu; portanto essa linha está fora de escopo e não deve ser alterada.
-3. **Outros idiomas**: como o patch não substitui fontes, idiomas que precisem de glifos ausentes nas fontes originais exigirão gerar fontes próprias no formato nativo do jogo (veja `docs/FONTES.md` e `docs/NOVO_IDIOMA.md`).
+3. **Outros idiomas**: as fontes geradas cobrem os glifos extras do PT-BR; um novo idioma pode precisar de glifos adicionais no mesmo formato RLE nativo (veja `docs/FONTES.md` e `docs/NOVO_IDIOMA.md`).
 4. **Revisão humana**: a base foi traduzida por modelo local (`translategemma:12b`) com glossário, validação e overrides manuais; uma revisão de estilo/naturalidade ainda é recomendada.
 
 ## Estrutura do repositório
@@ -32,6 +32,7 @@ locales/
     data/                 # unidades.jsonl, traducao_final.jsonl
     out/                  # traducao_completa.jsonl, revisao_completa.csv/html
     reports/              # qa_final.json, resumos
+    fonts/                # 24 fontes .font geradas (glifos PT-BR + originais preservados)
     editar_traducao.csv   # CSV revisavel (coluna "traducao")
     LEIA-ME.txt           # template do LEIA-ME do jogador
 dist/
@@ -44,11 +45,12 @@ scripts/
   build_patch_exe.ps1     # gera o aplicar_patch_pt-BR.exe (patch embutido)
 tools/
   extract_fonts.py        # extrai .font de um ShantaeCurse.data (inspecao)
+  gerar_fontes_ptbr.py    # gera as 24 fontes PT-BR (RLE nativo) a partir do .data original
   aplicar_patch_exe.py    # wrapper/CLI usado para gerar o executavel
 docs/
   FLUXO.md                # fluxo completo de traducao, geracao e aplicacao do patch
   NOVO_IDIOMA.md          # como adicionar outro idioma
-  FONTES.md               # formato .font, LUT/buckets e limitacoes conhecidas
+  FONTES.md               # formato .font, LUT/buckets e RLE comprimido dos glifos
   OLLAMA.md               # instalacao e uso do Ollama no Windows
 aplicar_patch.py          # aplicador standalone (stdlib, tambem copiado para dist/pt-BR/)
 ```
@@ -76,7 +78,8 @@ python -m pipeline.editar exportar          # cria locales\pt-BR\editar_traducao
 # edite SOMENTE a coluna "traducao" no CSV e rode:
 python -m pipeline.editar aplicar           # valida CSV, QA, gera patch e copia .data de teste
 
-# 4) Ou gerar o patch diretamente a partir do estado atual
+# 4) Ou gerar fontes e patch diretamente a partir do estado atual
+python tools\gerar_fontes_ptbr.py --out locales\pt-BR\fonts
 python -m pipeline.exportar_revisao
 python -m pipeline.gerar_patch
 
@@ -91,7 +94,7 @@ dist\pt-BR\aplicar_patch_pt-BR.exe ShantaeCurse.data
 dist\pt-BR\aplicar_patch_pt-BR.exe ShantaeCurse.data --out ShantaeCurse.pt-BR.data
 ```
 
-O `aplicar_patch_pt-BR.exe` tem o `patch.json` embutido (6,32 MB). Quando o arquivo informado se chama `ShantaeCurse.data` e `--out` não é usado, ele aplica direto no arquivo (criando backup `.original.bak`); use `--out` para gerar um arquivo separado sem modificar o original. Também aceita `--in-place`, `--patch` (patch externo) e `--no-pause`. Sem argumentos, ele pergunta o caminho do `ShantaeCurse.data` (pode arrastar o arquivo para a janela). Para reconstruir o executável depois de alterar o patch:
+O `aplicar_patch_pt-BR.exe` tem o `patch.json` embutido (7,59 MB). Quando o arquivo informado se chama `ShantaeCurse.data` e `--out` não é usado, ele aplica direto no arquivo (criando backup `.original.bak`); use `--out` para gerar um arquivo separado sem modificar o original. Também aceita `--in-place`, `--patch` (patch externo) e `--no-pause`. Sem argumentos, ele pergunta o caminho do `ShantaeCurse.data` (pode arrastar o arquivo para a janela). Para reconstruir o executável depois de alterar o patch:
 
 ```powershell
 python -m pip install -r requirements-build.txt
@@ -115,7 +118,7 @@ python dist\pt-BR\aplicar_patch.py <ShantaeCurse.data original> [patch.json] [--
 python dist\pt-BR\aplicar_patch.py <ShantaeCurse.data original> --in-place   # cria .original.bak
 ```
 
-O aplicador usa apenas biblioteca padrão do Python, confere tamanho/SHA-256 do original v1.03, altera apenas `Boot.vol` dentro do `.data` e verifica as strings após aplicar. O `patch.json` contém apenas as strings alteradas; nenhuma fonte é modificada.
+O aplicador usa apenas biblioteca padrão do Python, confere tamanho/SHA-256 do original v1.03, altera apenas `Boot.vol` dentro do `.data` e verifica strings e fontes após aplicar. O `patch.json` contém as strings alteradas e as 24 fontes `.font` geradas pelo projeto.
 
 ## Documentação
 

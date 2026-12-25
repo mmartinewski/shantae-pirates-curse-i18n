@@ -45,523 +45,136 @@
     "Lobster Siren"
   ],
   "traduzir": [
-    {
-      "en": "Pirate Master's Palace",
-      "pt": "Palácio do Mestre Pirata"
-    },
-    {
-      "en": "Pirate Master",
-      "pt": "Mestre Pirata"
-    },
-    {
-      "en": "Ammo Baron",
-      "pt": "Barao Muniçao"
-    },
-    {
-      "en": "Squid Baron",
-      "pt": "Barao Polvo"
-    },
-    {
-      "en": "Techno Baron",
-      "pt": "Tecno Barao"
-    },
-    {
-      "en": "Hypno Baron",
-      "pt": "Barao Hipnose"
-    },
-    {
-      "en": "Armor Baron",
-      "pt": "Barao Armadura"
-    },
-    {
-      "en": "Mayor Scuttlebutt",
-      "pt": "Prefeito Scuttlebutt"
-    },
-    {
-      "en": "Mayor",
-      "pt": "prefeito"
-    },
-    {
-      "en": "Uncle Mimic",
-      "pt": "Tio Mimic"
-    },
-    {
-      "en": "Guardian Genies",
-      "pt": "gênias guardias"
-    },
-    {
-      "en": "Guardian Genie",
-      "pt": "gênia guardia"
-    },
-    {
-      "en": "Half-Genies",
-      "pt": "meias-gênias"
-    },
-    {
-      "en": "Half-Genie",
-      "pt": "meia-gênia"
-    },
-    {
-      "en": "Full Genie",
-      "pt": "gênia completa"
-    },
-    {
-      "en": "Genie Magic",
-      "pt": "magia de gênia"
-    },
-    {
-      "en": "Genie Lamp",
-      "pt": "lâmpada da gênia"
-    },
-    {
-      "en": "Genie girl",
-      "pt": "garota gênia"
-    },
-    {
-      "en": "genie kid",
-      "pt": "garota gênia"
-    },
-    {
-      "en": "Genies",
-      "pt": "gênias"
-    },
-    {
-      "en": "Genie",
-      "pt": "gênia"
-    },
-    {
-      "en": "Dark Magic",
-      "pt": "Magia Negra"
-    },
-    {
-      "en": "Light Magic",
-      "pt": "Magia da Luz"
-    },
-    {
-      "en": "Den of Evil",
-      "pt": "Covil do Mal"
-    },
-    {
-      "en": "Village of Lost Souls",
-      "pt": "Vila das Almas Perdidas"
-    },
-    {
-      "en": "Lost Souls",
-      "pt": "Almas Perdidas"
-    },
-    {
-      "en": "Lost Soul",
-      "pt": "Alma Perdida"
-    },
-    {
-      "en": "Oubliette of Suffering",
-      "pt": "Masmorra do Sofrimento"
-    },
-    {
-      "en": "Oubliette",
-      "pt": "Masmorra"
-    },
-    {
-      "en": "Sequin Land Palace",
-      "pt": "Palácio de Sequin Land"
-    },
-    {
-      "en": "Sequin Land Sultana",
-      "pt": "Sultana de Sequin Land"
-    },
-    {
-      "en": "Mud Bog Island",
-      "pt": "Ilha do Lamaçal"
-    },
-    {
-      "en": "Bog Island",
-      "pt": "Ilha do Lamaçal"
-    },
-    {
-      "en": "Tangle Forest",
-      "pt": "Floresta do Emaranhado"
-    },
-    {
-      "en": "Frostbite Island",
-      "pt": "Ilha da Geada"
-    },
-    {
-      "en": "Propeller Town",
-      "pt": "Cidade das Hélices"
-    },
-    {
-      "en": "Abandoned Factory",
-      "pt": "Fábrica Abandonada"
-    },
-    {
-      "en": "Spiderweb Island",
-      "pt": "Ilha da Teia"
-    },
-    {
-      "en": "Spider Island",
-      "pt": "Ilha da Teia"
-    },
-    {
-      "en": "Tan Line Temple",
-      "pt": "Templo do Bronze"
-    },
-    {
-      "en": "Tan Line Island",
-      "pt": "Ilha do Bronze"
-    },
-    {
-      "en": "Saliva Island",
-      "pt": "Ilha da Saliva"
-    },
-    {
-      "en": "Spittle Maze",
-      "pt": "Labirinto da Saliva"
-    },
-    {
-      "en": "Cackle Tower",
-      "pt": "Torre da Gargalhada"
-    },
-    {
-      "en": "Lonely Grave Island",
-      "pt": "Ilha do Túmulo Solitário"
-    },
-    {
-      "en": "Lonely Grave",
-      "pt": "Túmulo Solitário"
-    },
-    {
-      "en": "Lost Catacombs",
-      "pt": "Catacumbas Perdidas"
-    },
-    {
-      "en": "Scarecrow Fields",
-      "pt": "Campos dos Espantalhos"
-    },
-    {
-      "en": "Ye Royal Sewers",
-      "pt": "Esgotos Reais"
-    },
-    {
-      "en": "Zombie Caravan",
-      "pt": "Caravana Zumbi"
-    },
-    {
-      "en": "Empress Spider",
-      "pt": "Imperatriz Aranha"
-    },
-    {
-      "en": "Pirate King",
-      "pt": "Rei Pirata"
-    },
-    {
-      "en": "Hexer",
-      "pt": "Feiticeiro"
-    },
-    {
-      "en": "Enchanted Blade",
-      "pt": "Lâmina Encantada"
-    },
-    {
-      "en": "Risky's Hat",
-      "pt": "Chapéu da Risky"
-    },
-    {
-      "en": "Risky's Pistol",
-      "pt": "Pistola da Risky"
-    },
-    {
-      "en": "Pirate Gear",
-      "pt": "Equipamento Pirata"
-    },
-    {
-      "en": "Forbidden Isles",
-      "pt": "Ilhas Proibidas"
-    },
-    {
-      "en": "Forbidden Isles Map",
-      "pt": "Mapa das Ilhas Proibidas"
-    },
-    {
-      "en": "Cackle Tower Map",
-      "pt": "Mapa da Torre da Gargalhada"
-    },
-    {
-      "en": "Lonely Grave Map",
-      "pt": "Mapa do Túmulo Solitário"
-    },
-    {
-      "en": "Mud Bog Island Map",
-      "pt": "Mapa da Ilha do Lamaçal"
-    },
-    {
-      "en": "Abandoned Factory Map",
-      "pt": "Mapa da Fábrica Abandonada"
-    },
-    {
-      "en": "Lost Catacombs Map",
-      "pt": "Mapa das Catacumbas Perdidas"
-    },
-    {
-      "en": "Spiderweb Island Map",
-      "pt": "Mapa da Ilha da Teia"
-    },
-    {
-      "en": "Spittle Maze Map",
-      "pt": "Mapa do Labirinto da Saliva"
-    },
-    {
-      "en": "Oubliette Map",
-      "pt": "Mapa da Masmorra"
-    },
-    {
-      "en": "Frostbite Island Map",
-      "pt": "Mapa da Ilha da Geada"
-    },
-    {
-      "en": "Tan Line Island Map",
-      "pt": "Mapa da Ilha do Bronze"
-    },
-    {
-      "en": "Island Map",
-      "pt": "Mapa de Ilha"
-    },
-    {
-      "en": "MAP",
-      "pt": "mapa"
-    },
-    {
-      "en": "Heart Squid Totem",
-      "pt": "Totem de Polvo Coraçao"
-    },
-    {
-      "en": "Heart Squids",
-      "pt": "Polvos Coraçao"
-    },
-    {
-      "en": "Heart Squid",
-      "pt": "Polvo Coraçao"
-    },
-    {
-      "en": "Heart Holders",
-      "pt": "Porta-Coraçoes"
-    },
-    {
-      "en": "Heart Holder",
-      "pt": "Porta-Coraçao"
-    },
-    {
-      "en": "Risky's Scimitar",
-      "pt": "Cimitarra da Risky"
-    },
-    {
-      "en": "Risky's Cannon",
-      "pt": "Canhao da Risky"
-    },
-    {
-      "en": "Risky's Boots",
-      "pt": "Botas da Risky"
-    },
-    {
-      "en": "Super Monster Milk",
-      "pt": "Super Leite de Monstro"
-    },
-    {
-      "en": "Monster Milk",
-      "pt": "Leite de Monstro"
-    },
-    {
-      "en": "Manly Musk",
-      "pt": "Cheiro de Macho"
-    },
-    {
-      "en": "Flesh Pop",
-      "pt": "Pirulito de Carne"
-    },
-    {
-      "en": "Flesh Pops",
-      "pt": "Pirulitos de Carne"
-    },
-    {
-      "en": "Mummy Sketch",
-      "pt": "Rascunho da Múmia"
-    },
-    {
-      "en": "Joker",
-      "pt": "Palhaço"
-    },
-    {
-      "en": "Heart Squids Collected:",
-      "pt": "Polvos Coraçao Coletados:"
-    },
-    {
-      "en": "Prop. Town",
-      "pt": "Cid. das Hélices"
-    },
-    {
-      "en": "Super Pike Ball",
-      "pt": "Super Bola de Picos"
-    },
-    {
-      "en": "Pike Ball",
-      "pt": "Bola de Picos"
-    },
-    {
-      "en": "Lab 1 Map",
-      "pt": "Mapa do Laboratório 1"
-    },
-    {
-      "en": "Lab 2 Map",
-      "pt": "Mapa do Laboratório 2"
-    },
-    {
-      "en": "Lab 3 Map",
-      "pt": "Mapa do Laboratório 3"
-    },
-    {
-      "en": "Lab 4 Map",
-      "pt": "Mapa do Laboratório 4"
-    },
-    {
-      "en": "Lab 5 Map",
-      "pt": "Mapa do Laboratório 5"
-    },
-    {
-      "en": "Learn Recover",
-      "pt": "Aprender Recuperaçao"
-    },
-    {
-      "en": "Locket",
-      "pt": "Medalhao"
-    },
-    {
-      "en": "Auto-Potion",
-      "pt": "Poçao Automática"
-    },
-    {
-      "en": "Windowed",
-      "pt": "Modo janela"
-    }
+    {"en": "Pirate Master's Palace", "pt": "Palácio do Mestre Pirata"},
+    {"en": "Pirate Master", "pt": "Mestre Pirata"},
+    {"en": "Ammo Baron", "pt": "Barão Munição"},
+    {"en": "Squid Baron", "pt": "Barão Polvo"},
+    {"en": "Techno Baron", "pt": "Tecno Barão"},
+    {"en": "Hypno Baron", "pt": "Barão Hipnose"},
+    {"en": "Armor Baron", "pt": "Barão Armadura"},
+    {"en": "Mayor Scuttlebutt", "pt": "Prefeito Scuttlebutt"},
+    {"en": "Mayor", "pt": "prefeito"},
+    {"en": "Uncle Mimic", "pt": "Tio Mimic"},
+    {"en": "Guardian Genies", "pt": "gênias guardiãs"},
+    {"en": "Guardian Genie", "pt": "gênia guardiã"},
+    {"en": "Half-Genies", "pt": "meias-gênias"},
+    {"en": "Half-Genie", "pt": "meia-gênia"},
+    {"en": "Full Genie", "pt": "gênia completa"},
+    {"en": "Genie Magic", "pt": "magia de gênia"},
+    {"en": "Genie Lamp", "pt": "lâmpada da gênia"},
+    {"en": "Genie girl", "pt": "garota gênia"},
+    {"en": "genie kid", "pt": "garota gênia"},
+    {"en": "Genies", "pt": "gênias"},
+    {"en": "Genie", "pt": "gênia"},
+    {"en": "Dark Magic", "pt": "Magia Negra"},
+    {"en": "Light Magic", "pt": "Magia da Luz"},
+    {"en": "Den of Evil", "pt": "Covil do Mal"},
+    {"en": "Village of Lost Souls", "pt": "Vila das Almas Perdidas"},
+    {"en": "Lost Souls", "pt": "Almas Perdidas"},
+    {"en": "Lost Soul", "pt": "Alma Perdida"},
+    {"en": "Oubliette of Suffering", "pt": "Masmorra do Sofrimento"},
+    {"en": "Oubliette", "pt": "Masmorra"},
+    {"en": "Sequin Land Palace", "pt": "Palácio de Sequin Land"},
+    {"en": "Sequin Land Sultana", "pt": "Sultana de Sequin Land"},
+    {"en": "Mud Bog Island", "pt": "Ilha do Lamaçal"},
+    {"en": "Bog Island", "pt": "Ilha do Lamaçal"},
+    {"en": "Tangle Forest", "pt": "Floresta do Emaranhado"},
+    {"en": "Frostbite Island", "pt": "Ilha da Geada"},
+    {"en": "Propeller Town", "pt": "Cidade das Hélices"},
+    {"en": "Abandoned Factory", "pt": "Fábrica Abandonada"},
+    {"en": "Spiderweb Island", "pt": "Ilha da Teia"},
+    {"en": "Spider Island", "pt": "Ilha da Teia"},
+    {"en": "Tan Line Temple", "pt": "Templo do Bronze"},
+    {"en": "Tan Line Island", "pt": "Ilha do Bronze"},
+    {"en": "Saliva Island", "pt": "Ilha da Saliva"},
+    {"en": "Spittle Maze", "pt": "Labirinto da Saliva"},
+    {"en": "Cackle Tower", "pt": "Torre da Gargalhada"},
+    {"en": "Lonely Grave Island", "pt": "Ilha do Túmulo Solitário"},
+    {"en": "Lonely Grave", "pt": "Túmulo Solitário"},
+    {"en": "Lost Catacombs", "pt": "Catacumbas Perdidas"},
+    {"en": "Scarecrow Fields", "pt": "Campos dos Espantalhos"},
+    {"en": "Ye Royal Sewers", "pt": "Esgotos Reais"},
+    {"en": "Zombie Caravan", "pt": "Caravana Zumbi"},
+    {"en": "Empress Spider", "pt": "Imperatriz Aranha"},
+    {"en": "Pirate King", "pt": "Rei Pirata"},
+    {"en": "Hexer", "pt": "Feiticeiro"},
+    {"en": "Enchanted Blade", "pt": "Lâmina Encantada"},
+    {"en": "Risky's Hat", "pt": "Chapéu da Risky"},
+    {"en": "Risky's Pistol", "pt": "Pistola da Risky"},
+    {"en": "Pirate Gear", "pt": "Equipamento Pirata"},
+    {"en": "Forbidden Isles", "pt": "Ilhas Proibidas"},
+    {"en": "Forbidden Isles Map", "pt": "Mapa das Ilhas Proibidas"},
+    {"en": "Cackle Tower Map", "pt": "Mapa da Torre da Gargalhada"},
+    {"en": "Lonely Grave Map", "pt": "Mapa do Túmulo Solitário"},
+    {"en": "Mud Bog Island Map", "pt": "Mapa da Ilha do Lamaçal"},
+    {"en": "Abandoned Factory Map", "pt": "Mapa da Fábrica Abandonada"},
+    {"en": "Lost Catacombs Map", "pt": "Mapa das Catacumbas Perdidas"},
+    {"en": "Spiderweb Island Map", "pt": "Mapa da Ilha da Teia"},
+    {"en": "Spittle Maze Map", "pt": "Mapa do Labirinto da Saliva"},
+    {"en": "Oubliette Map", "pt": "Mapa da Masmorra"},
+    {"en": "Frostbite Island Map", "pt": "Mapa da Ilha da Geada"},
+    {"en": "Tan Line Island Map", "pt": "Mapa da Ilha do Bronze"},
+    {"en": "Island Map", "pt": "Mapa de Ilha"},
+    {"en": "MAP", "pt": "mapa"},
+    {"en": "Heart Squid Totem", "pt": "Totem de Polvo Coração"},
+    {"en": "Heart Squids", "pt": "Polvos Coração"},
+    {"en": "Heart Squid", "pt": "Polvo Coração"},
+    {"en": "Heart Holders", "pt": "Porta-Corações"},
+    {"en": "Heart Holder", "pt": "Porta-Coração"},
+    {"en": "Risky's Scimitar", "pt": "Cimitarra da Risky"},
+    {"en": "Risky's Cannon", "pt": "Canhão da Risky"},
+    {"en": "Risky's Boots", "pt": "Botas da Risky"},
+    {"en": "Super Monster Milk", "pt": "Super Leite de Monstro"},
+    {"en": "Monster Milk", "pt": "Leite de Monstro"},
+    {"en": "Manly Musk", "pt": "Cheiro de Macho"},
+    {"en": "Flesh Pop", "pt": "Pirulito de Carne"},
+    {"en": "Flesh Pops", "pt": "Pirulitos de Carne"},
+    {"en": "Mummy Sketch", "pt": "Rascunho da Múmia"},
+    {"en": "Joker", "pt": "Palhaço"},
+    {"en": "Heart Squids Collected:", "pt": "Polvos Coração Coletados:"},
+    {"en": "Prop. Town", "pt": "Cid. das Hélices"},
+    {"en": "Super Pike Ball", "pt": "Super Bola de Picos"},
+    {"en": "Pike Ball", "pt": "Bola de Picos"},
+    {"en": "Lab 1 Map", "pt": "Mapa do Laboratório 1"},
+    {"en": "Lab 2 Map", "pt": "Mapa do Laboratório 2"},
+    {"en": "Lab 3 Map", "pt": "Mapa do Laboratório 3"},
+    {"en": "Lab 4 Map", "pt": "Mapa do Laboratório 4"},
+    {"en": "Lab 5 Map", "pt": "Mapa do Laboratório 5"},
+    {"en": "Learn Recover", "pt": "Aprender Recuperação"},
+    {"en": "Locket", "pt": "Medalhão"},
+    {"en": "Auto-Potion", "pt": "Poção Automática"},
+    {"en": "Windowed", "pt": "Modo janela"}
   ],
   "proibidos": [
-    {
-      "regex": "\\bZ[eé]\\s+Arma\\b",
-      "motivo": "Traducao rejeitada para Ammo Baron"
-    },
-    {
-      "regex": "\\bBar[aã]o\\s+Lula(?:s)?\\b",
-      "motivo": "Evitar associacao politica e tom comico"
-    },
-    {
-      "regex": "\\bBar[aã]o\\s+dos?\\s+Polvos?\\b",
-      "motivo": "Forma canonica: Barao Polvo"
-    },
-    {
-      "regex": "\\bBar[aã]o\\s+das?\\s+Lulas?\\b",
-      "motivo": "Forma canonica: Barao Polvo"
-    },
-    {
-      "regex": "\\bBar[aã]o\\s+Tecnol\\w*\\b|\\bBar[aã]o\\s+Tecno\\b",
-      "motivo": "Forma canonica: Tecno Barao"
-    },
-    {
-      "regex": "\\bBar[aã]o\\s+(?:das?\\s+)?Muni[çc][õo]es\\b|\\bBar[aã]o\\s+da\\s+Muni[çc][ãa]o\\b|\\bBar[aã]o\\s+Arsenal\\b",
-      "motivo": "Forma canonica: Barao Municao"
-    },
-    {
-      "regex": "\\bBar[aã]o\\s+Hipn\\w*\\b",
-      "motivo": "Forma canonica: Barao Hipnose"
-    },
-    {
-      "regex": "\\b(?:Ammo|Squid|Techno|Hypno)\\s+Baron\\b",
-      "motivo": "Nome em ingles deve ser localizado"
-    },
-    {
-      "regex": "\\bPirate\\s+Master\\b",
-      "motivo": "Forma canonica: Mestre Pirata"
-    },
-    {
-      "regex": "\\bRisky\\s+Botas\\b|\\bBotas\\s+Arriscadas\\b",
-      "motivo": "Nome canonico: Risky Boots"
-    },
-    {
-      "regex": "\\bRotty\\s+Tops\\b",
-      "motivo": "Nome canonico: Rottytops"
-    },
-    {
-      "regex": "\\bChave\\s+Inglesa\\b",
-      "motivo": "Nome canonico: Wrench"
-    },
-    {
-      "regex": "\\bFerreira\\s+Polvo\\b",
-      "motivo": "Nome canonico: Squidsmith"
-    },
-    {
-      "regex": "\\bCidade\\s+de\\s+Scuttle\\b|\\bCidade\\s+Muni[çc][ãa]o\\b|\\bCidade\\s+das\\s+Muni[çc][õo]es\\b",
-      "motivo": "Scuttle Town e Ammo Town permanecem em ingles"
-    },
-    {
-      "regex": "\\bIlha\\s+do\\s+Bronzeado\\b|\\bTemplo\\s+do\\s+Bronzeado\\b",
-      "motivo": "Forma canonica: Ilha do Bronze / Templo do Bronze"
-    },
-    {
-      "regex": "\\bEsconderijo\\s+do\\s+Mal\\b",
-      "motivo": "Forma canonica: Covil do Mal"
-    },
-    {
-      "regex": "\\bCora[çc][ãa]o\\s+Protector\\b",
-      "motivo": "Portugues europeu / termo incorreto"
-    },
-    {
-      "regex": "\\bG[êe]nio\\s+Guardi[aã]o\\b|\\bG[êe]nios\\s+Guardi[õo]es\\b",
-      "motivo": "No jogo as genias sao femininas: Genia Guardia / Genias Guardias"
-    },
-    {
-      "regex": "\\bmeio-g[êe]nios?\\b",
-      "motivo": "Forma feminina canonica: meia-genia / meias-genias"
-    },
-    {
-      "regex": "^\\s*(?:Tradu[cç][aã]o|Translation)\\s*:",
-      "motivo": "Vazamento de rotulo do modelo"
-    },
-    {
-      "regex": "^\\s*VOICE\\s*:",
-      "motivo": "Rotulo VOICE nao traduzido"
-    },
-    {
-      "regex": "\\{\\{|\\}\\}|\\[\\[|\\]\\]",
-      "motivo": "Marcador de mascara residual"
-    },
-    {
-      "regex": "^\\s*[FM]:[^|]{1,40}\\|",
-      "motivo": "Vazamento de contexto do prompt"
-    },
-    {
-      "regex": "\\b(?:Super\\s+)?Leite\\s+Monstruoso\\b",
-      "motivo": "Forma canonica: Leite de Monstro / Super Leite de Monstro"
-    },
-    {
-      "regex": "\\bP[uú]stulas?\\b",
-      "motivo": "Forma canonica: Pirulito de Carne / Pirulitos de Carne"
-    },
-    {
-      "regex": "\\bFlesh\\s+Pops?\\b",
-      "motivo": "Forma canonica: Pirulito de Carne / Pirulitos de Carne"
-    },
-    {
-      "regex": "\\b(?:MANLY\\s+)?MUSK(?:\\s+MASCULINO)?\\b",
-      "motivo": "Forma canonica: Cheiro de Macho"
-    },
-    {
-      "regex": "\\bCoringa\\b|\\bJoker\\b",
-      "motivo": "Forma canonica: Palhaço"
-    },
-    {
-      "regex": "\\bCause\\s+um\\s+fedor\\b",
-      "motivo": "Forma canonica: Liberar o aroma!"
-    },
-    {
-      "regex": "\\bEsbo[çc]o\\s+da\\s+M[uú]mia\\b",
-      "motivo": "Forma canonica: Rascunho da Múmia"
-    }
+    {"regex": "\\bZ[eé]\\s+Arma\\b", "motivo": "Traducao rejeitada para Ammo Baron"},
+    {"regex": "\\bBar[aã]o\\s+Lula(?:s)?\\b", "motivo": "Evitar associacao politica e tom comico"},
+    {"regex": "\\bBar[aã]o\\s+dos?\\s+Polvos?\\b", "motivo": "Forma canonica: Barao Polvo"},
+    {"regex": "\\bBar[aã]o\\s+das?\\s+Lulas?\\b", "motivo": "Forma canonica: Barao Polvo"},
+    {"regex": "\\bBar[aã]o\\s+Tecnol\\w*\\b|\\bBar[aã]o\\s+Tecno\\b", "motivo": "Forma canonica: Tecno Barao"},
+    {"regex": "\\bBar[aã]o\\s+(?:das?\\s+)?Muni[çc][õo]es\\b|\\bBar[aã]o\\s+da\\s+Muni[çc][ãa]o\\b|\\bBar[aã]o\\s+Arsenal\\b", "motivo": "Forma canonica: Barao Municao"},
+    {"regex": "\\bBar[aã]o\\s+Hipn\\w*\\b", "motivo": "Forma canonica: Barao Hipnose"},
+    {"regex": "\\b(?:Ammo|Squid|Techno|Hypno)\\s+Baron\\b", "motivo": "Nome em ingles deve ser localizado"},
+    {"regex": "\\bPirate\\s+Master\\b", "motivo": "Forma canonica: Mestre Pirata"},
+    {"regex": "\\bRisky\\s+Botas\\b|\\bBotas\\s+Arriscadas\\b", "motivo": "Nome canonico: Risky Boots"},
+    {"regex": "\\bRotty\\s+Tops\\b", "motivo": "Nome canonico: Rottytops"},
+    {"regex": "\\bChave\\s+Inglesa\\b", "motivo": "Nome canonico: Wrench"},
+    {"regex": "\\bFerreira\\s+Polvo\\b", "motivo": "Nome canonico: Squidsmith"},
+    {"regex": "\\bCidade\\s+de\\s+Scuttle\\b|\\bCidade\\s+Muni[çc][ãa]o\\b|\\bCidade\\s+das\\s+Muni[çc][õo]es\\b", "motivo": "Scuttle Town e Ammo Town permanecem em ingles"},
+    {"regex": "\\bIlha\\s+do\\s+Bronzeado\\b|\\bTemplo\\s+do\\s+Bronzeado\\b", "motivo": "Forma canonica: Ilha do Bronze / Templo do Bronze"},
+    {"regex": "\\bEsconderijo\\s+do\\s+Mal\\b", "motivo": "Forma canonica: Covil do Mal"},
+    {"regex": "\\bCora[çc][ãa]o\\s+Protector\\b", "motivo": "Portugues europeu / termo incorreto"},
+    {"regex": "\\bG[êe]nio\\s+Guardi[aã]o\\b|\\bG[êe]nios\\s+Guardi[õo]es\\b", "motivo": "No jogo as genias sao femininas: Genia Guardia / Genias Guardias"},
+    {"regex": "\\bmeio-g[êe]nios?\\b", "motivo": "Forma feminina canonica: meia-genia / meias-genias"},
+    {"regex": "^\\s*(?:Tradu[cç][aã]o|Translation)\\s*:", "motivo": "Vazamento de rotulo do modelo"},
+    {"regex": "^\\s*VOICE\\s*:", "motivo": "Rotulo VOICE nao traduzido"},
+    {"regex": "\\{\\{|\\}\\}|\\[\\[|\\]\\]", "motivo": "Marcador de mascara residual"},
+    {"regex": "^\\s*[FM]:[^|]{1,40}\\|", "motivo": "Vazamento de contexto do prompt"},
+    {"regex": "\\b(?:Super\\s+)?Leite\\s+Monstruoso\\b", "motivo": "Forma canonica: Leite de Monstro / Super Leite de Monstro"},
+    {"regex": "\\bP[uú]stulas?\\b", "motivo": "Forma canonica: Pirulito de Carne / Pirulitos de Carne"},
+    {"regex": "\\bFlesh\\s+Pops?\\b", "motivo": "Forma canonica: Pirulito de Carne / Pirulitos de Carne"},
+    {"regex": "\\b(?:MANLY\\s+)?MUSK(?:\\s+MASCULINO)?\\b", "motivo": "Forma canonica: Cheiro de Macho"},
+    {"regex": "\\bCoringa\\b|\\bJoker\\b", "motivo": "Forma canonica: Palhaço"},
+    {"regex": "\\bCause\\s+um\\s+fedor\\b", "motivo": "Forma canonica: Liberar o aroma!"},
+    {"regex": "\\bEsbo[çc]o\\s+da\\s+M[uú]mia\\b", "motivo": "Forma canonica: Rascunho da Múmia"}
   ]
 }

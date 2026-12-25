@@ -60,11 +60,11 @@ O modelo padrão do PT-BR é `translategemma:12b`; o setup em `scripts/setup_oll
 
 ## 5. Fontes e glifos
 
-Nesta versão o patch **não altera fontes**: ele usa as fontes originais do jogo intactas. As fontes originais já cobrem boa parte do latim (incluindo `ç`, `á`, `é`, `í`, `ó`, `ú`, `ñ` etc.), mas não têm `ã/õ/Ã/Õ` em nenhuma das 24 fontes e as `UiColorButton*` não têm `J/Ç/Õ`. Por isso o PT-BR atual usa textos sem til e menus sem cedilha. Para o novo idioma:
+As 24 fontes são geradas por `tools/gerar_fontes_ptbr.py` a partir do `.data` original, com glifos próprios para `Ã/ã/Õ/õ`, `ã` em `BossName.font` e `J/Ç/Õ` nas `UiColorButton*`, sempre no formato RLE comprimido nativo das `.font` (veja `FONTES.md`). Para o novo idioma:
 
-- Se ele usar somente caracteres já presentes nas fontes originais, não é preciso gerar fontes.
-- Se precisar de caracteres ausentes, será necessário gerar fontes próprias no formato nativo do jogo (veja `FONTES.md`). O gerador experimental em raw 4bpp não funcionou: o jogo dá `Runtime Error` ao renderizar glifos nesse formato. O formato tem tabelas de glifos e uma LUT de buckets que precisa ser atualizada para o jogo encontrar os caracteres novos; não basta anexar dados ao arquivo.
-- O `pipeline.gerar_patch` inclui todos os `.font` presentes em `locales/<locale>/fonts/`. Se o idioma não precisar alterar fontes, extraia as fontes originais com `python tools/extract_fonts.py <ShantaeCurse.data> --out locales/<locale>/fonts` (o patch as substituirá por versões idênticas) ou adapte o `gerar_patch` para permitir lista vazia.
+- Se ele usar somente caracteres já presentes nas fontes originais, não é preciso gerar fontes novas.
+- Se precisar de caracteres ausentes (inclusive cirílico, grego ou outros acentos), adapte `tools/gerar_fontes_ptbr.py`: desenhe os glifos novos, use `pack_rle` (não bitmap raw) e atualize a LUT de buckets e as tabelas de glifos. Valide um teste no jogo antes de publicar.
+- O `pipeline.gerar_patch` inclui todos os `.font` presentes em `locales/<locale>/fonts/`. Para o PT-BR são 24 fontes geradas; para um idioma que não precise de glifos extras, deixe a pasta ausente/vazia (o payload fica sem arquivos binários).
 - Os arquivos `.font` são derivados de assets do jogo; distribua apenas o necessário e para uso com cópia legal do jogo.
 
 ## 6. Rodar o fluxo
@@ -110,5 +110,5 @@ python dist\es-ES\aplicar_patch.py ShantaeCurse.data --out ShantaeCurse.es-ES.da
 ## 7. Observações e known issues
 
 - **Não altere** a unidade `Desktop:0000:84ac819d` (título do jogo) no locale PT-BR; ela está fora de escopo porque a alteração faz o jogo fechar. Para outros idiomas, mantenha o título original por segurança.
-- Se o novo idioma precisar de glifos extras (incluindo `ã/õ/Ã/Õ`), será necessário implementar o formato nativo dos glifos `.font` e validar no jogo; o known issue de acentuação do PT-BR está documentado no README e em `FONTES.md`.
+- Glifos novos precisam ser codificados com `pack_rle` no formato RLE comprimido nativo e validados no jogo; bitmap raw 4bpp causa `Runtime Error`.
 - O código ainda não é um "pacote de idioma" 100% plug-and-play: prompt/validação/pós-processamento são PT-BR e devem ser adaptados. Contribuições para extrair essas regras para `locales/<locale>/` são bem-vindas.

@@ -116,7 +116,7 @@ python -m pipeline.gerar_patch
 - Lê `data/traducao_final.jsonl`, valida o original v1.03 e usa o próprio `aplicar_patch.py` como fonte de verdade.
 - Payload `dist/<locale>/patch.json`:
   - `traducoes`: somente strings alteradas, por arquivo/índice/chave;
-  - `arquivos_binarios`: vazio nesta versão (nenhuma fonte é alterada; o aplicador ainda aceita fontes no formato zlib + base64 se existirem em `locales/<locale>/fonts/`);
+  - `arquivos_binarios`: 24 fontes `.font` de `locales/<locale>/fonts/` (zlib + base64, com tamanho, SHA-256 e número de glifos);
   - `arquivo_original`: tamanho e SHA-256 do v1.03.
 - Verificações independentes: somente `Boot.vol` mudou; arquivos não modificados permanecem idênticos; strings e fontes finais batem; reaplicar no original é determinístico.
 - Saídas em `dist/<locale>/`:
@@ -155,19 +155,23 @@ dist\pt-BR\aplicar_patch_pt-BR.exe ShantaeCurse.data --out ShantaeCurse.pt-BR.da
 - O executável tem o `patch.json` embutido; `--patch <arquivo>` permite usar um patch externo e `--no-pause` evita aguardar Enter.
 - O patch padrão do `aplicar_patch.py` é `patch.json` ao lado do script; também é possível passar o caminho explicitamente.
 - O aplicador confere tamanho e SHA-256 do original; se não for exatamente a v1.03, aborta.
-- Ele substitui as strings (e eventuais arquivos binários opcionais do payload) dentro do `Boot.vol`, reconstrói os índices do `.data` e verifica o resultado. Os outros 572 `.vol` ficam intactos. Nesta versão do PT-BR nenhum `.font` é incluído.
+- Ele substitui as strings e os arquivos `.font` do payload dentro do `Boot.vol`, reconstrói os índices do `.data` e verifica o resultado. Os outros 572 `.vol` ficam intactos.
 - Para testar no jogo, copie o arquivo gerado para o lugar do `ShantaeCurse.data` original (mantenha backup).
 
 ## 9. Fontes
 
-Nesta versão **nenhuma fonte é alterada**: o patch contém apenas strings e usa as 24 fontes originais do jogo intactas. A pasta `locales/<locale>/fonts/` não é necessária; se existir com arquivos `.font`, o `gerar_patch` ainda os inclui no payload, mas não é o caso do PT-BR atual.
+As 24 fontes ficam em `locales/<locale>/fonts/` e são geradas por `tools/gerar_fontes_ptbr.py` a partir do `.data` original v1.03. O gerador preserva todos os glifos originais byte a byte e adiciona `Ã/ã/Õ/õ` nas 17 fontes de diálogo/UI, `ã` em `BossName.font` e `J/Ç/Õ` nas 6 `UiColorButton*`, codificando os bitmaps 4bpp no formato RLE comprimido nativo das `.font`.
 
-O known issue de acentuação (textos sem til, menus sem cedilha, `SAIR` no lugar de `SAIR DO JOGO`) está documentado no README e em `FONTES.md`. Um futuro patch com fontes próprias exigirá implementar o formato nativo de glifos do jogo.
+```powershell
+python tools\gerar_fontes_ptbr.py --out locales\pt-BR\fonts
+```
+
+Depois de regerar as fontes, rode `python -m pipeline.gerar_patch` (e reconstrua o `.exe`). Os detalhes do formato, da LUT/buckets, do RLE de glifos e das métricas estão em `FONTES.md`.
 
 ## 10. Checklist de teste no jogo
 
-- Menu principal/seleção de save: `OPCOES`, `SAIR`, `APAGAR`, `COPIAR`.
-- Diálogos: `nao`, `acoes`, `CORACAO`, `CORACOES`, `GENIA`, `POÇÃO`, `Barao`.
+- Menu principal/seleção de save: `OPÇÕES`, `SAIR DO JOGO`, `APAGAR`, `COPIAR` (glifos `Ç`, `Õ` e `J` novos).
+- Diálogos: `não`, `ações`, `CORAÇÃO`, `CORAÇÕES`, `GÊNIA`, `POÇÃO`, `Barão`.
 - Menus: pausa, inventário, loja, saves, bosses.
 - Confirmar que o jogo não fecha ao abrir o menu (não alterar `Desktop.text[0]`).
 - Se encontrar texto estranho, anote o ID (ex.: `Conversations:1676`) em `out/revisao_completa.html` ou `data/traducao_final.jsonl`, ajuste no CSV e rode `pipeline.editar aplicar`.
