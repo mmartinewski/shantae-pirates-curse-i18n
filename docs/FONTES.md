@@ -54,7 +54,14 @@ Os blobs dos glifos são um bitmap 4bpp (um nibble por pixel, `0` = transparente
 - As 17 fontes de diálogo/UI e `BossName` já têm `ç/Ç`, `á/à/â/é/ê/í/ó/ô/ú` etc., mas **não têm** `Ã`, `Õ`, `ã`, `õ`.
 - As 6 fontes `UiColorButton*` não têm `J`, `Ç`, `Õ` (além de `V`/`X` e acentos em geral).
 
-O gerador adiciona `ã/õ/Ã/Õ` nas 17 fontes de diálogo/UI, `ã` em `BossName.font` e `J/Ç/Õ` nas 6 `UiColorButton*` — total de 87 glifos novos, todos com arte vetorial própria e contorno no mesmo raio da fonte. O resultado é testado no jogo (seleção de save com `OPÇÕES`/`SAIR DO JOGO` e gameplay).
+O gerador adiciona `ã/õ/Ã/Õ` nas 17 fontes de diálogo/UI, `ã` em `BossName.font` e `J/Ç/Õ` nas 6 `UiColorButton*` — total de 87 glifos novos. Os glifos são **compostos a partir dos bitmaps originais da própria fonte** (nada de arte vetorial aproximada):
+
+- `ã/õ/Ã/Õ`: bitmap original da letra-base (`a`/`o`/`A`/`O`) + til recortado do `ñ`/`Ñ` original da mesma fonte, escalado e centralizado na mesma caixa de métricas do `á`/`ó`/`Á`/`Ö` de referência, mantendo traco, peso e antialiasing idênticos ao resto da fonte;
+- `J` nas `UiColorButton*`: bitmap original do `J` da família `UiNormal*` de tamanho mais próximo, escalado pela altura do `O`;
+- `Ç` nas `UiColorButton*`: `C` original + cedilha recortada do `ç` original da família `UiNormal*`;
+- `Õ` nas `UiColorButton*`: `O` original + til recortado do `Ñ` original da família `UiNormal*`.
+
+O contorno/sombra de cada glifo novo é gerado dilatando o bitmap final no mesmo raio das sobras da fonte. O resultado é testado no jogo (seleção de save com `OPÇÕES`/`SAIR DO JOGO`, menu principal com `Opções`, diálogos com `precaução`/`GUARDIÃ` e gameplay).
 
 ## 5. Gerador
 

@@ -60,10 +60,10 @@ O modelo padrão do PT-BR é `translategemma:12b`; o setup em `scripts/setup_oll
 
 ## 5. Fontes e glifos
 
-As 24 fontes são geradas por `tools/gerar_fontes_ptbr.py` a partir do `.data` original, com glifos próprios para `Ã/ã/Õ/õ`, `ã` em `BossName.font` e `J/Ç/Õ` nas `UiColorButton*`, sempre no formato RLE comprimido nativo das `.font` (veja `FONTES.md`). Para o novo idioma:
+As 24 fontes são geradas por `tools/gerar_fontes_ptbr.py` a partir do `.data` original, com glifos compostos (bitmaps originais da letra-base + til de `ñ/Ñ`, cedilha de `ç`, `J` da família `UiNormal*`) para `Ã/ã/Õ/õ`, `ã` em `BossName.font` e `J/Ç/Õ` nas `UiColorButton*`, sempre no formato RLE comprimido nativo das `.font` (veja `FONTES.md`). Para o novo idioma:
 
 - Se ele usar somente caracteres já presentes nas fontes originais, não é preciso gerar fontes novas.
-- Se precisar de caracteres ausentes (inclusive cirílico, grego ou outros acentos), adapte `tools/gerar_fontes_ptbr.py`: desenhe os glifos novos, use `pack_rle` (não bitmap raw) e atualize a LUT de buckets e as tabelas de glifos. Valide um teste no jogo antes de publicar.
+- Se precisar de caracteres ausentes (inclusive cirílico, grego ou outros acentos), adapte `tools/gerar_fontes_ptbr.py`: componha ou desenhe os glifos novos, use `pack_rle` (não bitmap raw) e atualize a LUT de buckets e as tabelas de glifos. Valide um teste no jogo antes de publicar.
 - O `pipeline.gerar_patch` inclui todos os `.font` presentes em `locales/<locale>/fonts/`. Para o PT-BR são 24 fontes geradas; para um idioma que não precise de glifos extras, deixe a pasta ausente/vazia (o payload fica sem arquivos binários).
 - Os arquivos `.font` são derivados de assets do jogo; distribua apenas o necessário e para uso com cópia legal do jogo.
 

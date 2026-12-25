@@ -3,9 +3,12 @@
 As fontes antigas foram descartadas. Este gerador:
 - le somente `original files/ShantaeCurse.data` (ou SHANTAE_ORIGINAL_DATA);
 - preserva todos os glifos originais byte a byte;
-- desenha os glifos que faltam (Ã, Õ, ã, õ e, nos botoes coloridos, J, Ç, Õ)
-  com arte vetorial propria e codifica cada bitmap 4bpp no formato RLE
-  comprimido nativo dos arquivos .font (o mesmo decodificado pelo jogo);
+- compoe os glifos que faltam (Ã, Õ, ã, õ e, nos botoes coloridos, J, Ç, Õ)
+  a partir dos bitmaps ORIGINAIS da propria fonte (letra-base + til original
+  de ñ/Ñ, cedilha original de ç, J original da familia UiNormal*), para manter
+  exatamente o mesmo traco, peso e antialiasing do resto da fonte;
+- codifica cada bitmap 4bpp no formato RLE comprimido nativo dos arquivos
+  .font (o mesmo decodificado pelo jogo);
 - usa as metricas dos glifos originais equivalentes (ex.: á para ã) para
   encaixar cada glifo novo no mesmo espacamento/altura do original.
 
@@ -397,6 +400,225 @@ def pack_rle(grid: np.ndarray) -> bytes:
     return bytes(nibs[2 * k] | (nibs[2 * k + 1] << 4) for k in range(len(nibs) // 2))
 
 
+def unpack_rle(blob: bytes, w: int, h: int) -> np.ndarray:
+    """Decodifica um bitmap 4bpp no RLE nativo (inverso de pack_rle)."""
+    n = w * h
+    nibbles = []
+    for b in blob:
+        nibbles.append(b & 0xF)
+        nibbles.append((b >> 4) & 0xF)
+    out = []
+    p = 0
+    phase = 0
+
+    def read_len():
+        nonlocal p
+        v = 0
+        while True:
+            nib = nibbles[p]
+            p += 1
+            v = (v << 3) | (nib & 7)
+            if not (nib & 8):
+                break
+        return v
+
+    while len(out) < n:
+        N = read_len()
+        if phase == 0:
+            out.extend([0] * N)
+        elif phase == 1:
+            out.extend(nibbles[p:p + N])
+            p += N
+        elif phase == 2:
+            out.extend([15] * N)
+        else:
+            out.extend(nibbles[p:p + N])
+            p += N
+        phase = (phase + 1) & 3
+    return np.array(out[:n], dtype=np.uint8).reshape(h, w)
+
+
+# ---------------------------------------------------------------------------
+# Composicao dos glifos novos a partir dos bitmaps originais da mesma fonte
+# ---------------------------------------------------------------------------
+
+def decode_glyph_alpha(it: dict) -> np.ndarray:
+    w, h = int(it["mf"][0]), int(it["mf"][1])
+    if not it.get("mb") or w <= 0 or h <= 0:
+        return np.zeros((max(h, 0), max(w, 0)), dtype=np.uint8)
+    return unpack_rle(it["mb"], w, h)
+
+
+def resize_alpha(alpha: np.ndarray, new_w: int, new_h: int) -> np.ndarray:
+    new_w, new_h = int(new_w), int(new_h)
+    if new_w <= 0 or new_h <= 0:
+        return np.zeros((max(new_h, 0), max(new_w, 0)), dtype=np.uint8)
+    if alpha.shape == (new_h, new_w):
+        return alpha.copy()
+    img = Image.fromarray(np.clip(alpha.astype(np.float32) * 17.0, 0, 255).astype(np.uint8), "L")
+    img = img.resize((new_w, new_h), Image.LANCZOS)
+    arr = np.asarray(img, dtype=np.float32) / 255.0
+    return np.clip(np.rint(arr * 15.0), 0, 15).astype(np.uint8)
+
+
+def tight_alpha(a: np.ndarray):
+    ys, xs = np.nonzero(a)
+    if len(xs) == 0:
+        return None
+    return a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], int(ys.min()), int(xs.min())
+
+
+def extract_top_accent(acc_it: dict, acc_base_it: dict):
+    """Recorta o acento superior (ex.: til de ñ/Ñ) de um glifo original."""
+    full = decode_glyph_alpha(acc_it)
+    top_h = full.shape[0] - int(acc_base_it["mf"][1])
+    if top_h <= 0:
+        top_h = max(1, full.shape[0] // 2)
+    top = full[:top_h]
+    tb = tight_alpha(top)
+    if tb is None:
+        raise ValueError("acento superior vazio em U+%04X" % acc_it["code"])
+    acc, y0, _x0 = tb
+    gap_src = max(0, top_h - (y0 + acc.shape[0]))
+    return acc, gap_src, top_h
+
+
+def extract_bottom_accent(acc_it: dict, acc_base_it: dict):
+    """Recorta a cedilha inferior (ex.: ç) de um glifo original."""
+    full = decode_glyph_alpha(acc_it)
+    body_h = min(int(acc_base_it["mf"][1]), full.shape[0])
+    bot = full[body_h:]
+    tb = tight_alpha(bot)
+    if tb is None:
+        raise ValueError("acento inferior vazio em U+%04X" % acc_it["code"])
+    acc, y0, x0 = tb
+    src_extra = full.shape[0] - body_h
+    gap_src = max(0, y0)
+    return acc, x0, gap_src, src_extra
+
+
+def compose_top_accent(base_it: dict, ref_it: dict, acc_it: dict, acc_base_it: dict):
+    """Letra-base original + acento superior original (til de ñ/Ñ) na caixa de referencia."""
+    base = decode_glyph_alpha(base_it)
+    W, H = int(ref_it["mf"][0]), int(ref_it["mf"][1])
+    if base.shape[1] > W or base.shape[0] > H:
+        base = resize_alpha(base, min(base.shape[1], W), min(base.shape[0], H))
+    bh, bw = base.shape[0], base.shape[1]
+    acc, gap_src, src_extra = extract_top_accent(acc_it, acc_base_it)
+    ah, aw = acc.shape
+    src_base_w = max(1, int(acc_base_it["mf"][0]))
+    E = H - bh
+    if E <= 0:
+        raise ValueError("sem espaco vertical para acento U+%04X" % ref_it["code"])
+    tw = max(1, int(round(W * aw / src_base_w)))
+    tw = min(tw, W)
+    th = max(1, int(round(ah * tw / max(1, aw))))
+    max_h = max(1, E - 1)
+    if th > max_h:
+        scale = max_h / th
+        th = max_h
+        tw = max(1, int(round(tw * scale)))
+    gap = int(round(gap_src * E / max(1, src_extra)))
+    if gap < 1 and E - th >= 1:
+        gap = 1
+    top = max(0, E - gap - th)
+    x0 = (W - tw) // 2
+    xb = (W - bw) // 2
+    yb = H - bh
+    grid = np.zeros((H, W), dtype=np.uint8)
+    grid[yb:yb + bh, xb:xb + bw] = np.maximum(grid[yb:yb + bh, xb:xb + bw], base)
+    acc_r = resize_alpha(acc, tw, th)
+    grid[top:top + th, x0:x0 + tw] = np.maximum(grid[top:top + th, x0:x0 + tw], acc_r)
+    return grid
+
+
+def compose_cedilla(base_it: dict, acc_it: dict, acc_base_it: dict, W: int, extra: int):
+    """Letra-base original + cedilha original (de ç) abaixo, em caixa W x (base_h + extra)."""
+    base = decode_glyph_alpha(base_it)
+    if base.shape[1] > W:
+        base = resize_alpha(base, W, int(round(base.shape[0] * W / base.shape[1])))
+    bh, bw = base.shape[0], base.shape[1]
+    H = bh + extra
+    grid = np.zeros((H, W), dtype=np.uint8)
+    xb = (W - bw) // 2
+    grid[0:bh, xb:xb + bw] = base
+    acc, x_src, gap_src, src_extra = extract_bottom_accent(acc_it, acc_base_it)
+    ah, aw = acc.shape
+    scale = extra / max(1, src_extra)
+    gap = int(round(gap_src * scale))
+    th = max(1, int(round(ah * scale)))
+    if th > max(1, extra - gap):
+        th = max(1, extra - gap)
+    tw = max(1, int(round(aw * th / max(1, ah))))
+    if tw > W:
+        sc = W / tw
+        tw = W
+        th = max(1, int(round(th * sc)))
+    src_base_w = max(1, int(acc_base_it["mf"][0]))
+    rel_center = (x_src + aw / 2.0) / src_base_w
+    tx = int(round(rel_center * bw - tw / 2.0)) + xb
+    tx = max(0, min(W - tw, tx))
+    ty = min(H - th, bh + gap)
+    acc_r = resize_alpha(acc, tw, th)
+    grid[ty:ty + th, tx:tx + tw] = np.maximum(grid[ty:ty + th, tx:tx + tw], acc_r)
+    return grid
+
+
+def compose_scaled_glyph(donor_it: dict, donor_O_it: dict, target_O_it: dict, stats):
+    """Copia um glifo original da familia (ex.: J da UiNormal*) escalado pela altura do O."""
+    s = int(target_O_it["mf"][1]) / max(1, int(donor_O_it["mf"][1]))
+    dmf = donor_it["mf"]
+    w = max(1, int(round(dmf[0] * s)))
+    h = max(1, int(round(dmf[1] * s)))
+    ml = int(round(dmf[2] * s))
+    mr = int(round(dmf[3] * s))
+    base_v = int(round(dmf[4] * s))
+    mf = (w, h, ml, mr, base_v, 0)
+    dw, dh, sxo, syo = stats
+    sf = (w + dw, h + dh, sxo, syo)
+    alpha = resize_alpha(decode_glyph_alpha(donor_it), w, h)
+    return mf, sf, alpha
+
+
+def outline_from_alpha(main_alpha: np.ndarray, sw: int, sh: int, r: int) -> np.ndarray:
+    """Gera a camada de contorno/sombra a partir do bitmap final (mesma dilatacao de antes)."""
+    h, w = main_alpha.shape
+    hi_img = Image.fromarray(np.clip(main_alpha.astype(np.float32) * 17.0, 0, 255).astype(np.uint8), "L")
+    hi_img = hi_img.resize((w * S, h * S), Image.BICUBIC)
+    main_hi = np.asarray(hi_img) >= 128
+    sec_hi = make_sec_mask(main_hi, w, h, sw, sh, r)
+    return downsample_alpha(sec_hi, sw, sh)
+
+
+SCRIPT_DONORS = [
+    "UiNormal.font",
+    "UiNormal2.font",
+    "UiNormalSmaller.font",
+    "UiNormalSmaller2.font",
+    "UiNormalSmaller3.font",
+    "UiNormal_Half.font",
+]
+
+
+def choose_script_donor(by, font_name: str, fonts: dict, glyph_cp: int = 0x4F):
+    """Escolhe a fonte da familia de traco (UiNormal*) com tamanho mais proximo."""
+    target_O = by.get(0x4F)
+    best = None
+    for name in SCRIPT_DONORS:
+        if name not in fonts:
+            continue
+        d_items, *_ = parse_font(fonts[name])
+        d_by = by_code(d_items)
+        if glyph_cp not in d_by or 0x4F not in d_by:
+            continue
+        dist = abs(d_by[0x4F]["mf"][1] - target_O["mf"][1]) + abs(d_by[0x4F]["mf"][0] - target_O["mf"][0])
+        if best is None or dist < best[0]:
+            best = (dist, name, d_by)
+    if best is None:
+        raise KeyError("sem fonte doadora para " + font_name)
+    return best[1], best[2]
+
+
 # ---------------------------------------------------------------------------
 # Metricas dos glifos novos a partir do .data original
 # ---------------------------------------------------------------------------
@@ -437,75 +659,74 @@ def font_outline_stats(items):
     )
 
 
-def build_new_glyph(font_name: str, cp: int, by: dict, stats):
-    bold = font_name in BUTTON_FONTS or font_name == BOSS_FONT
+TILDE_SRC = {
+    0xE3: (0xF1, 0x6E),  # ã = a + til de ñ
+    0xF5: (0xF1, 0x6E),  # õ = o + til de ñ
+    0xC3: (0xD1, 0x4E),  # Ã = A + til de Ñ
+    0xD5: (0xD1, 0x4E),  # Õ = O + til de Ñ
+}
 
+
+def build_new_glyph(font_name: str, cp: int, by: dict, stats, fonts: dict):
     if cp in ACCENT_REFS and font_name in DIALOG_FONTS:
-        refs, base_cp, letter, kind = ACCENT_REFS[cp]
+        refs, base_cp, _letter, _kind = ACCENT_REFS[cp]
         ref = choose_ref(by, refs)
         base = by[base_cp]
         mf = ref["mf"]
         sf = ref["sf"]
-        body_h = base["mf"][1]
-        extra = mf[1] - body_h
-        if extra <= 0:
+        if mf[1] <= base["mf"][1]:
             raise ValueError("altura inesperada em %s U+%04X" % (font_name, cp))
-        art_kind = "top_accent"
+        acc_cp, acc_base_cp = TILDE_SRC[cp]
+        main_alpha = compose_top_accent(base, ref, by[acc_cp], by[acc_base_cp])
+        art_kind = "composed_tilde"
     elif cp in ACCENT_REFS and font_name == BOSS_FONT:
         # BossName: apenas U+00E3, usa o á original como referencia
         ref = choose_ref(by, ACCENT_REFS[cp][0])
         base = by[0x61]
         mf = ref["mf"]
         sf = ref["sf"]
-        body_h = base["mf"][1]
-        extra = mf[1] - body_h
-        letter = "a"
-        art_kind = "top_accent"
+        if mf[1] <= base["mf"][1]:
+            raise ValueError("altura inesperada em %s U+%04X" % (font_name, cp))
+        acc_cp, acc_base_cp = TILDE_SRC[cp]
+        main_alpha = compose_top_accent(base, ref, by[acc_cp], by[acc_base_cp])
+        art_kind = "composed_tilde"
     elif font_name in BUTTON_FONTS and cp == 0xD5:
-        # Õ nos botoes: usa as metricas do Ö original (mesmo O + diacritico)
-        ref = by[0xD6]
+        # Õ nos botoes: O original + til original da familia UiNormal* (mesmo traco)
+        ref = by[0xD6]  # metricas do Ö original (mesma caixa O + diacritico)
         base = by[0x4F]
         mf = ref["mf"]
         sf = ref["sf"]
-        body_h = base["mf"][1]
-        extra = mf[1] - body_h
-        letter = "O"
-        art_kind = "top_accent"
+        if mf[1] <= base["mf"][1]:
+            raise ValueError("altura inesperada em %s U+%04X" % (font_name, cp))
+        _donor_name, donor_by = choose_script_donor(by, font_name, fonts, 0xD1)
+        main_alpha = compose_top_accent(base, ref, donor_by[0xD1], donor_by[0x4E])
+        art_kind = "composed_tilde"
     elif font_name in BUTTON_FONTS and cp == 0xC7:
         base = by[0x43]
-        w, h, s2, s3, s4, s5 = base["mf"]
+        w, h, s2, s3, s4, _s5 = base["mf"]
         extra = max(3, int(round(h * 0.36)))
         mf = (w, h + extra, s2, s3, s4 + extra, 0)
         bsf = base["sf"]
         sf = (bsf[0], bsf[1] + extra, bsf[2], bsf[3])
-        body_h = h
-        letter = "C"
-        art_kind = "cedilla"
+        _donor_name, donor_by = choose_script_donor(by, font_name, fonts, 0xE7)
+        main_alpha = compose_cedilla(base, donor_by[0xE7], donor_by[0x63], w, extra)
+        art_kind = "composed_cedilla"
     elif font_name in BUTTON_FONTS and cp == 0x4A:
-        base = by[0x4F]  # O define a altura/corpo das maiusculas
-        O_w, O_h, O_x, O_rb, O_bot, _ = base["mf"]
-        desc = max(2, int(round(O_h * 0.12)))
-        w = max(6, int(round(O_w * 0.66)))
-        h = O_h + desc
-        mf = (w, h, O_x, O_rb, O_bot + desc, 0)
-        dw, dh, sxo, syo = stats
-        sf = (w + dw, h + dh, sxo, syo)
-        body_h = h
-        letter = "J"
-        art_kind = "plain"
+        _donor_name, donor_by = choose_script_donor(by, font_name, fonts, 0x4A)
+        mf, sf, main_alpha = compose_scaled_glyph(donor_by[0x4A], donor_by[0x4F], by[0x4F], stats)
+        art_kind = "composed_scaled"
     else:
         raise ValueError("sem regra para %s U+%04X" % (font_name, cp))
 
     w, h = mf[0], mf[1]
     sw, sh = sf[0], sf[1]
-
-    main_hi = make_glyph_art(letter, w, h, body_h, art_kind, bold)
-    main_alpha = downsample_alpha(main_hi, w, h)
+    if main_alpha.shape != (h, w):
+        raise ValueError("bitmap %dx%d difere da caixa %dx%d em %s U+%04X" % (
+            main_alpha.shape[1], main_alpha.shape[0], w, h, font_name, cp))
 
     # raio do contorno: media entre as sobras horizontais/verticais da fonte
     r = max(1, int(round(((sw - w) + (sh - h)) / 4.0)))
-    sec_hi = make_sec_mask(main_hi, w, h, sw, sh, r)
-    sec_alpha = downsample_alpha(sec_hi, sw, sh)
+    sec_alpha = outline_from_alpha(main_alpha, sw, sh, r)
 
     return {
         "code": cp,
@@ -650,7 +871,7 @@ def main():
         stats = font_outline_stats(items)
         adds = []
         for cp in TARGETS[font_name]:
-            add = build_new_glyph(font_name, cp, by, stats)
+            add = build_new_glyph(font_name, cp, by, stats, fonts)
             adds.append(add)
             preview_glyphs.append((font_name, cp, add))
         new_d = insert_into_font(d, adds)

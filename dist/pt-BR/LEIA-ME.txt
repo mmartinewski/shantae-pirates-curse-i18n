@@ -3,7 +3,7 @@ Shantae and the Pirate's Curse — Tradução PT-BR (v1.03)
 
 Conteúdo desta pasta
 --------------------
-- ShantaeCurse.pt-BR.data : arquivo do jogo já traduzido (434.577.048 bytes).
+- ShantaeCurse.pt-BR.data : arquivo do jogo já traduzido (434.572.784 bytes).
 - patch.json        : payload do patch (strings alteradas + fontes .font com os glifos que faltavam).
 - aplicar_patch_pt-BR.exe : aplicador para Windows sem precisar de Python (patch.json embutido).
 - aplicar_patch.py       : aplicador standalone (Python 3.10+, só biblioteca padrão).
@@ -44,7 +44,7 @@ O aplicador também aceita o patch ao lado do script por padrão. Para desfazer,
 restaure o backup .original.bak ou o seu backup manual.
 
 SHA-256 do arquivo já traduzido (ShantaeCurse.pt-BR.data):
-ac955bb1e2d2664c73ab4ea6d0c1388b4c2bbccb7e118218ad9cc3d0693622b7
+7a9845cd01b4c12f12ab799456b4192462d3f2d103fa6f5e6bb43f69f50e89d3
 
 O que foi alterado
 ------------------

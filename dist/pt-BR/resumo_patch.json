@@ -47,27 +47,27 @@
    "UiNormal_Half.font",
    "UiSmall.font"
   ],
-  "bytes_descompactados": 1720748
+  "bytes_descompactados": 1738276
  },
  "shantae_data": {
-  "tamanho": 434577048,
-  "sha256": "ac955bb1e2d2664c73ab4ea6d0c1388b4c2bbccb7e118218ad9cc3d0693622b7",
-  "delta_bytes": 95434
+  "tamanho": 434572784,
+  "sha256": "7a9845cd01b4c12f12ab799456b4192462d3f2d103fa6f5e6bb43f69f50e89d3",
+  "delta_bytes": 91170
  },
  "boot_vol": {
   "tamanho_original": 5716896,
-  "tamanho_novo": 5893504,
-  "delta_bytes": 176608
+  "tamanho_novo": 5911008,
+  "delta_bytes": 194112
  },
  "boot_comprimido": {
   "original": 2138884,
-  "novo": 2234318,
-  "delta_bytes": 95434
+  "novo": 2230054,
+  "delta_bytes": 91170
  },
  "volumes_alterados": [
   "Boot.vol"
  ],
- "patch_json_bytes": 1998235,
+ "patch_json_bytes": 1993133,
  "verificacoes": {
   "aplicador_standalone_usado_como_fonte": true,
   "strings_finais_conferidas": true,
